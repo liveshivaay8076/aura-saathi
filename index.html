@@ -103,9 +103,10 @@ input,select,textarea{font:inherit;color:var(--txt)}
 .holoSt{position:absolute;left:0;right:0;bottom:16%;text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:#ffd9de;text-shadow:0 0 8px var(--red);z-index:5}
 .holoSt b{display:inline-block;width:6px;height:6px;border-radius:50%;background:#38ff8e;box-shadow:0 0 8px #38ff8e;margin-right:7px;vertical-align:middle}
 #timerPill{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);z-index:5;padding:4px 11px;border-radius:999px;font-family:var(--mono);font-size:11px;white-space:nowrap}
-#eyeV{position:absolute;right:10px;top:24%;width:78px;height:104px;object-fit:cover;border:1px solid var(--red);border-radius:10px;z-index:5;display:none;box-shadow:0 0 16px rgba(var(--rgb),.6);transform:scaleX(var(--mir,1))}
+/* v7.4: camera preview chhupa hua — sirf Zara (AI) dekhti hai, screen pe kuch nahi dikhta. Video chalta rehta hai taaki frames milte rahein. */
+#eyeV,#eyeV2{position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none;z-index:-1;border:0;box-shadow:none;display:block}
 body.eyeOn #eyeV{display:block}
-#eyeV2{position:absolute;right:10px;top:calc(24% + 112px);width:58px;height:78px;object-fit:cover;border:1px solid var(--red);border-radius:10px;z-index:5;display:none;transform:scaleX(-1);box-shadow:0 0 12px rgba(var(--rgb),.5)}
+
 body.eyeDual #eyeV2{display:block}
 #eyeBtn,#flipBtn{display:none!important}
 #ludo{position:fixed;inset:0;z-index:60;background:radial-gradient(circle at 50% 30%,#2a0509,#050102);display:flex;flex-direction:column;align-items:center;padding:12px;gap:10px}
@@ -389,7 +390,7 @@ nav button.on::after{content:'';position:absolute;bottom:0;left:30%;right:30%;he
 <div id="doctor"><div class="dBox"><div class="dHead">◎ SYSTEM SCAN <span id="dVer"></span></div><div id="dList"></div><div id="dSum"></div><button id="dClose">THEEK HAI</button></div></div>
 <script>
 'use strict';
-const APP_VER='7.3';
+const APP_VER='7.4';
 const API='https://generativelanguage.googleapis.com/v1beta/';
 function dayKey(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 /* =============== STORAGE =============== */
@@ -404,6 +405,7 @@ let MYPIC=LS.get('mypic',''),PROFILE=LS.get('profile_txt',''),SKILLS=LS.get('ski
 // naya version: purane atke settings saaf (band models, tools-off, galat quota flag, purana look/theme)
 if(LS.get('ver','')!==APP_VER){['liveTools','liveIdx','models','quota','look','theme'].forEach(k=>{try{localStorage.removeItem('aura2_'+k)}catch(_){}});if(P&&P.mode==='classic'){P.mode='live';LS.set('profile',P)}LS.set('ver',APP_VER)}
 const $=id=>document.getElementById(id);
+const noCtl=t=>String(t||'').replace(/<ctrl\d+>/gi,''); // v7.4: <ctrl46> jaise kachre tokens hatao
 function toast(t,ms=2600){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),ms)}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -696,10 +698,10 @@ function connectLive(){
       if(m.toolCall){handleToolCall(m.toolCall);markAct();return}
       const sc=m.serverContent;if(!sc)return;
       if(sc.interrupted){stopPlayback();if(curA){finishTurn(true)}}
-      if(sc.inputTranscription&&sc.inputTranscription.text){curU+=sc.inputTranscription.text;$('capU').textContent=curU;markAct()}
+      if(sc.inputTranscription&&sc.inputTranscription.text){curU+=noCtl(sc.inputTranscription.text);$('capU').textContent=curU;markAct()}
       const parts=(sc.modelTurn&&sc.modelTurn.parts)||[];
       for(const p of parts){if(p.inlineData&&p.inlineData.data){turnHasAudio=true;if(outCtx&&outCtx.state!=='running'){outCtx.resume().catch(()=>{});audioLocked()}playPCM16(b64ToBytes(p.inlineData.data),+(((p.inlineData.mimeType||'').match(/rate=(\d+)/)||[])[1])||24000)}}
-      if(sc.outputTranscription&&sc.outputTranscription.text){if(/ha ?ha|hehe|😂|hahaha/i.test(sc.outputTranscription.text))laughUntil=performance.now()+1600;const tx=sc.outputTranscription.text;if(curA&&tx.length>=curA.length&&tx.startsWith(curA))curA=tx;else if(curA.length>12&&tx.trim().length>12&&curA.includes(tx.trim()))0;else curA+=tx;$('capA').textContent=curA}
+      if(sc.outputTranscription&&sc.outputTranscription.text){if(/ha ?ha|hehe|😂|hahaha/i.test(sc.outputTranscription.text))laughUntil=performance.now()+1600;const tx=noCtl(sc.outputTranscription.text);if(curA&&tx.length>=curA.length&&tx.startsWith(curA))curA=tx;else if(curA.length>12&&tx.trim().length>12&&curA.includes(tx.trim()))0;else curA+=tx;$('capA').textContent=curA}
       if(sc.turnComplete){const said=curA.trim();if(said&&!turnHasAudio&&speakerOn){noAudioTurns++;logErr('live: text aaya, audio nahi ('+model+')');ttsSpeak(said).catch(()=>{});if(noAudioTurns>=2){liveModelIdx++;LS.set('liveIdx',liveModelIdx);toast('Awaaz nahi aa rahi thi, doosra voice model laga rahi hoon…',4000);setTimeout(()=>reconnectSoon(200),1500);noAudioTurns=0}}else if(turnHasAudio)noAudioTurns=0;finishTurn(false);markAct()}
     };
     sock.onerror=()=>{};
@@ -721,7 +723,7 @@ function reconnectSoon(ms){
   reconTimer=setTimeout(async()=>{reconTimer=null;if(!callOn)return;try{try{ws&&ws.close()}catch(e){};await connectLive();setStat('live call',true);setState('sun rahi hoon')}catch(e){if(++reconnects<4)reconnectSoon(1500);else{toast('Connection toot gaya, phir jod rahi hoon...');endCall();autoRetry=setTimeout(()=>{autoRetry=null;startCall()},3000)}}},ms);
 }
 function finishTurn(interrupted){
-  const u=curU.trim();let a=curA.trim();curU='';curA='';turnHasAudio=false;{const h=a.length>>1;if(a.length>20&&a.length%2===0&&a.slice(0,h)===a.slice(h))a=a.slice(0,h)}
+  const u=noCtl(curU).trim();let a=noCtl(curA).trim();curU='';curA='';turnHasAudio=false;{const h=a.length>>1;if(a.length>20&&a.length%2===0&&a.slice(0,h)===a.slice(h))a=a.slice(0,h)}
   const dup=a&&a===lastA&&Date.now()-lastAT<15000;if(a){lastA=a;lastAT=Date.now()}
   if(u){addMsg('u',u);crisisCheck(u)}if(a&&!dup)addMsg('a',a+(interrupted?'…':''));
   if(u||a){bumpStats();if(u&&a)analyze(u,a)}
@@ -968,7 +970,7 @@ async function selfTest(){
           if(m.setupComplete){tSend=performance.now();w.send(JSON.stringify({realtimeInput:{text:'Hi '+P.ai+', ek chhoti line mein batao kaisi ho?'}}));return}
           const sc=m.serverContent;if(!sc)return;
           for(const p of (sc.modelTurn&&sc.modelTurn.parts)||[])if(p.inlineData){if(!first)first=performance.now()-tSend;const b=b64ToBytes(p.inlineData.data);bytes+=b.length;if(speakerOn)playPCM16(b)}
-          if(sc.outputTranscription){if(phase)tr2+=sc.outputTranscription.text||'';else tr+=sc.outputTranscription.text||''}
+          if(sc.outputTranscription){if(phase)tr2+=noCtl(sc.outputTranscription.text);else tr+=noCtl(sc.outputTranscription.text)}
           if(sc.turnComplete&&!done){if(!phase){phase=1;w.send(JSON.stringify({realtimeInput:{text:'Mujhe 30 minute baad paani peene ka reminder laga do, aur yaad rakhna mujhe chai pasand hai.'}}));return}
             done=true;clearTimeout(kill);w.close();resolve({setup:Math.round(tSend-t0),first:Math.round(first),sec:(bytes/48000).toFixed(1),tr,tools,tr2})}};
         w.onclose=ev=>{if(!done){done=true;clearTimeout(kill);reject(new Error((ev.reason||'closed')+' ['+ev.code+']'))}};
