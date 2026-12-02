@@ -10,7 +10,7 @@
 <title>Shizuka 静香</title>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Shizuka"><meta name="application-name" content="Shizuka"><meta name="msapplication-TileColor" content="#04050d">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=JetBrains+Mono:wght@400;600&family=Hind:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Hind:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 /* ================= AURA v7.2 · "RAKT-CHAND" (blood moon) · red & black ================= */
 :root{
@@ -373,6 +373,84 @@ nav button b{position:relative}
 #hexLbl{bottom:-56px;font-family:var(--body);letter-spacing:.2em;font-size:10px}
 .lower{margin-top:66px}
 .no3d .holoIn{background:url(icon-512.png) center 28%/cover!important}
+
+/* ================= v8.7 · CRIMSON CORE HUD ================= */
+:root{--ink:#060205;--ink2:#12040a;--red:#ff2d55;--red2:#ffb547;--rgb:255,45,85;--sak:#ff6b8a;--gold:#ffb547;--grgb:255,181,71;--aur:#ff4d6d;--aur2:#ff2d55;--argb:255,77,109;
+ --c:#ff2d55;--c2:#ffb547;--txt:#ffeef1;--dim:rgba(255,200,210,.55);--line:rgba(255,45,85,.22);--line2:rgba(255,45,85,.1);
+ --panel:linear-gradient(165deg,rgba(40,6,16,.78),rgba(12,2,6,.86));--hud:'Orbitron','Rajdhani',sans-serif;--hud2:'Rajdhani',Hind,sans-serif}
+#bg{background:radial-gradient(70% 45% at 50% 38%,rgba(255,45,85,.16),transparent 70%),radial-gradient(120% 60% at 50% 120%,rgba(120,0,30,.35),transparent 60%),linear-gradient(180deg,#050104,#0c0207 60%,#120309)!important}
+#bg::after{opacity:.5;background-image:radial-gradient(rgba(255,70,100,.55) .7px,transparent 1px);background-size:14px 14px;background-position:0 0;-webkit-mask-image:radial-gradient(80% 60% at 50% 40%,#000 0%,rgba(0,0,0,.35) 60%,transparent 90%);mask-image:radial-gradient(80% 60% at 50% 40%,#000 0%,rgba(0,0,0,.35) 60%,transparent 90%)}
+#bg .au{display:none!important}
+#bg::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,40,80,.035) 0 1px,transparent 1px 4px);pointer-events:none}
+.glass{background:linear-gradient(165deg,rgba(50,8,20,.6),rgba(14,2,7,.75))!important;border:1px solid var(--line)!important}
+/* header */
+.top{gap:10px;align-items:center;padding-top:max(10px,env(safe-area-inset-top))}
+.hLogo{width:38px;height:38px;color:var(--red);filter:drop-shadow(0 0 8px rgba(255,45,85,.8));flex:none}
+.top .who{flex:1;min-width:0}
+.who .n.sz{font-family:var(--hud)!important;font-weight:900!important;font-size:19px!important;letter-spacing:.32em!important;text-transform:uppercase!important;background:linear-gradient(90deg,#fff,#ffd0d9 45%,var(--red))!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent;filter:drop-shadow(0 0 10px rgba(255,45,85,.55))}
+.who .n.sz .jp{font-size:12px!important;color:var(--gold)!important;-webkit-text-fill-color:var(--gold)!important;letter-spacing:.1em!important}
+.who .s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--hud2)!important;font-size:12.5px!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:var(--dim)}
+.hClock{display:flex;flex-direction:column;align-items:flex-end;line-height:1;margin-right:4px}
+.hClock b{font-family:var(--hud);font-size:15px;color:#fff;letter-spacing:.08em;text-shadow:0 0 10px rgba(255,45,85,.8)}
+.hClock span{font-family:var(--hud2);font-size:9.5px;letter-spacing:.2em;color:var(--red);margin-top:3px}
+.tbtns{display:flex;align-items:center;gap:8px}
+#sysPill,#bSpk{width:36px!important;height:36px!important}
+.bondbar{display:none!important}
+/* core */
+.stage{margin-top:14px}
+.holo{width:min(70vw,38dvh,360px)!important;aspect-ratio:1!important;border-radius:50%!important;padding:0!important;background:none!important;box-shadow:none!important;overflow:visible}
+.holoIn{inset:9%!important;border-radius:50%!important;background:radial-gradient(circle at 50% 40%,#3a0614 0,#1a030a 55%,#080104 100%)!important;box-shadow:0 0 0 1.5px rgba(255,45,85,.9),0 0 30px rgba(255,45,85,.6),inset 0 0 40px rgba(255,45,85,.35)}
+.holoIn::before{display:none!important}
+.hring{position:absolute;border-radius:50%;pointer-events:none}
+.hring.r1{inset:3%;border:1px solid rgba(255,45,85,.35);-webkit-mask:conic-gradient(#000 0 70%,transparent 70% 75%,#000 75% 95%,transparent 95%);mask:conic-gradient(#000 0 70%,transparent 70% 75%,#000 75% 95%,transparent 95%);animation:spin 22s linear infinite}
+.hring.r2{inset:-2%;background:repeating-conic-gradient(rgba(255,45,85,.75) 0 1.2deg,transparent 1.2deg 6deg);-webkit-mask:radial-gradient(circle,transparent 66%,#000 67%,#000 69.5%,transparent 70%);mask:radial-gradient(circle,transparent 66%,#000 67%,#000 69.5%,transparent 70%);animation:spin 40s linear infinite reverse}
+.hring.r3{inset:-7%;border:2px solid transparent;border-top-color:var(--red);border-bottom-color:rgba(255,181,71,.8);filter:drop-shadow(0 0 6px var(--red));animation:spin 7s linear infinite}
+body.hudOn .hring.r3{animation-duration:2.4s}
+.horbit{position:absolute;inset:-14% -18%;transform:rotateX(74deg) rotateZ(-14deg);transform-style:preserve-3d;pointer-events:none;z-index:4}
+.horbit::before{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,45,85,.85);box-shadow:0 0 14px rgba(255,45,85,.9),inset 0 0 14px rgba(255,45,85,.6);-webkit-mask:linear-gradient(180deg,transparent 0 46%,#000 52%);mask:linear-gradient(180deg,transparent 0 46%,#000 52%)}
+.horbit i{position:absolute;inset:0;border-radius:50%;animation:spin 5s linear infinite}
+.horbit i::after{content:'';position:absolute;left:50%;top:-5px;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 10px #fff,0 0 22px var(--red),0 0 40px var(--red)}
+#emoChip{display:none!important}
+.holoSt{position:absolute!important;top:calc(111% + 42px)!important;white-space:nowrap!important;bottom:auto!important;left:50%!important;transform:translateX(-50%)!important;background:none!important;border:0!important;backdrop-filter:none!important;font-family:var(--hud2)!important;font-size:13px!important;letter-spacing:.14em!important;text-transform:uppercase;color:#ffd5dd!important;padding:0!important}
+.holoSt b{background:var(--red)!important;box-shadow:0 0 8px var(--red)!important}
+.holoIn{overflow:visible!important}#av3d{border-radius:50%;clip-path:circle(50%)}
+#hexBtn{width:60px!important;height:60px!important;bottom:-34px!important;background:radial-gradient(circle at 35% 30%,#ff8fa5,#ff2d55 50%,#8a0022)!important;box-shadow:0 0 0 5px var(--ink),0 0 0 6px rgba(255,181,71,.7),0 0 28px rgba(255,45,85,.75)!important}
+#hexBtn.stop{background:radial-gradient(circle at 35% 30%,#3a0a16,#160308 70%)!important;box-shadow:0 0 0 5px var(--ink),0 0 0 6px var(--red),0 0 24px rgba(255,45,85,.6)!important}
+#hexLbl{display:none!important;bottom:-78px!important;font-family:var(--hud)!important;font-size:9px!important;letter-spacing:.35em!important;color:var(--red)!important}
+/* gauges */
+.gRow{display:flex;justify-content:center;gap:10px;margin:98px auto 0;width:100%;max-width:420px}
+.g{position:relative;flex:1;max-width:84px;aspect-ratio:1;display:grid;place-items:center;border-radius:14px;background:linear-gradient(165deg,rgba(50,8,20,.55),rgba(14,2,7,.7));border:1px solid var(--line);padding:6px}
+.g svg{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);transform:rotate(-90deg)}
+.g circle{fill:none;stroke-width:3.2}
+.g .bg{stroke:rgba(255,45,85,.15);stroke-dasharray:2 2.2}
+.g .fg{stroke:var(--red);stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .25s;filter:drop-shadow(0 0 3px var(--red))}
+.g[data-g=mood] .fg,.g[data-g=voice] .fg{stroke:var(--gold);filter:drop-shadow(0 0 3px var(--gold))}
+.g b{position:relative;font-family:var(--hud);font-size:11.5px;font-weight:700;color:#fff;margin-top:-6px;text-transform:uppercase;max-width:90%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:center}
+.g span{position:absolute;bottom:7px;font-family:var(--hud2);font-size:9px;letter-spacing:.18em;color:var(--dim)}
+.lower{margin-top:10px!important}
+#eq{font-family:var(--hud2)!important;letter-spacing:.16em!important}
+#eq i{background:linear-gradient(180deg,var(--gold),var(--red))!important;box-shadow:0 0 6px rgba(255,45,85,.7)!important}
+nav{background:linear-gradient(165deg,rgba(40,6,16,.8),rgba(10,2,5,.9))!important;border:1px solid var(--line)!important;border-radius:16px!important}
+nav button{font-family:var(--hud2)!important;font-size:11px!important;letter-spacing:.16em!important}
+nav button.on{color:#fff!important}
+nav button.on b{filter:drop-shadow(0 0 6px var(--red))!important}
+nav button.on::after{background:var(--red)!important;box-shadow:0 0 10px var(--red)!important}
+@media (max-height:740px){.holo{width:min(62vw,34dvh,320px)!important}.gRow{margin-top:92px;gap:8px}.g{max-width:68px}}
+/* desktop HUD */
+.gGrid,.sx{display:none}
+@media (min-width:980px){
+ .gRow{display:none}
+ #hudL{background:linear-gradient(165deg,rgba(40,6,16,.7),rgba(10,2,5,.85))!important;border-color:var(--line)!important;clip-path:polygon(0 14px,14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%)}
+ #hudL .lh{font-family:var(--hud)!important;font-size:10px!important;letter-spacing:.3em!important;color:var(--red)!important;border-bottom:1px solid var(--line);padding-bottom:6px}
+ .gGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gGrid .g{max-width:none}
+ .sx{display:flex;flex-direction:column;gap:2px}
+ .sx div{display:flex;justify-content:space-between;align-items:center;padding:6px 4px;border-bottom:1px dashed rgba(255,45,85,.14);font-family:var(--hud2);font-size:12.5px;letter-spacing:.12em}
+ .sx span{color:var(--dim)}.sx b{font-family:var(--hud);font-size:11.5px;color:#fff}
+ .holo{width:min(46vh,40vw,460px)!important}
+ #pChat{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));border-color:var(--line)!important;background:linear-gradient(165deg,rgba(40,6,16,.7),rgba(10,2,5,.85))!important}
+ #pChat::before{font-family:var(--hud)!important;color:var(--red)!important}
+ .lower{margin-top:96px!important}
+}
 </style>
 </head>
 <body>
@@ -408,8 +486,8 @@ nav button b{position:relative}
 <!-- ================= APP ================= -->
 <div id="app" class="hidden">
   <div class="top">
-    <div class="who"><div class="n sz" id="hName">Shizuka<span class="jp">静香</span></div><div class="s"><span class="dot" id="hDot"></span><span id="hStat">jaag rahi hoon</span></div></div>
-    <div class="tbtns"><button class="glass" id="sysPill" title="System"><i></i><span id="sysTxt">SYS OK</span></button><button class="iconb glass" id="bSpk" title="Speaker">🔊</button></div>
+    <div class="hLogo"><svg viewBox="0 0 40 40"><polygon points="20,2 36,11 36,29 20,38 4,29 4,11" fill="none" stroke="currentColor" stroke-width="2"/><text x="20" y="26" text-anchor="middle" font-size="16" font-weight="900" fill="currentColor" font-family="Orbitron,sans-serif">S</text></svg></div><div class="who"><div class="n sz" id="hName">Shizuka<span class="jp">静香</span></div><div class="s"><span class="dot" id="hDot"></span><span id="hStat">jaag rahi hoon</span></div></div>
+    <div class="tbtns"><div class="hClock"><b id="hudClock">--:--</b><span>CORE v<i id="hudVer"></i></span></div><button class="glass" id="sysPill" title="System"><i></i><span id="sysTxt">SYS OK</span></button><button class="iconb glass" id="bSpk" title="Speaker">🔊</button></div>
   </div>
   <div class="bondbar"><span>♥</span><div class="track"><div class="fill" id="bFill"></div></div><span id="bTxt">Ajnabi</span></div>
 
@@ -418,7 +496,7 @@ nav button b{position:relative}
     <section class="page" id="pCall">
       <div class="stage">
         <div class="moon"></div>
-        <div class="holo"><div class="holoIn">
+        <div class="holo"><div class="hring r1"></div><div class="hring r2"></div><div class="hring r3"></div><div class="horbit"><i></i></div><div class="holoIn">
           <video id="eyeV" muted playsinline autoplay></video><video id="eyeV2" muted playsinline autoplay></video>
           <div id="emoChip">✨ SHAANT</div>
           <div class="holoSt" id="holoSt"><b></b>Shizuka sun rahi hai</div>
@@ -426,6 +504,7 @@ nav button b{position:relative}
         </div>
         <button id="hexBtn" class="start" title="Start / Stop"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 7.2a8 8 0 1 0 11.4 0"/></svg></button><div id="hexLbl">START</div></div>
       </div>
+      <div class="gRow"><div class="g" data-g="bond"><svg viewBox="0 0 40 40"><circle class="bg" cx="20" cy="20" r="16"/><circle class="fg" cx="20" cy="20" r="16" pathLength="100"/></svg><b>0</b><span>BOND</span></div><div class="g" data-g="mood"><svg viewBox="0 0 40 40"><circle class="bg" cx="20" cy="20" r="16"/><circle class="fg" cx="20" cy="20" r="16" pathLength="100"/></svg><b>0</b><span>MOOD</span></div><div class="g" data-g="mic"><svg viewBox="0 0 40 40"><circle class="bg" cx="20" cy="20" r="16"/><circle class="fg" cx="20" cy="20" r="16" pathLength="100"/></svg><b>0</b><span>MIC</span></div><div class="g" data-g="voice"><svg viewBox="0 0 40 40"><circle class="bg" cx="20" cy="20" r="16"/><circle class="fg" cx="20" cy="20" r="16" pathLength="100"/></svg><b>0</b><span>AWAAZ</span></div></div>
       <div class="lower">
         <div id="caption"><span class="u" id="capU"></span><span id="capA"></span></div>
         <div id="actCard" class="glass hidden"></div>
@@ -503,6 +582,9 @@ nav button b{position:relative}
   </div>
 
   <aside id="hudL">
+    <div class="lh">CORE GAUGES</div><div class="gGrid"><div class="g" data-g="bond"><svg viewBox="0 0 40 40"><circle class="bg" cx="20" cy="20" r="16"/><circle class="fg" cx="20" cy="20" r="16" pathLength="100"/></svg><b>0</b><span>BOND</span></div><div class="g" data-g="mood"><svg viewBox="0 0 40 40"><circle class="bg" cx="20" cy="20" r="16"/><circle class="fg" cx="20" cy="20" r="16" pathLength="100"/></svg><b>0</b><span>MOOD</span></div><div class="g" data-g="mic"><svg viewBox="0 0 40 40"><circle class="bg" cx="20" cy="20" r="16"/><circle class="fg" cx="20" cy="20" r="16" pathLength="100"/></svg><b>0</b><span>MIC</span></div><div class="g" data-g="voice"><svg viewBox="0 0 40 40"><circle class="bg" cx="20" cy="20" r="16"/><circle class="fg" cx="20" cy="20" r="16" pathLength="100"/></svg><b>0</b><span>AWAAZ</span></div></div>
+    <div class="lh">SYSTEM</div>
+    <div class="sx"><div><span>LINK</span><b id="sxLink">STANDBY</b></div><div><span>CALL</span><b id="sxCall">--:--</b></div><div><span>NETWORK</span><b id="sxNet">ONLINE</b></div><div><span>BATTERY</span><b id="sxBat">—</b></div><div><span>BAATEIN</span><b id="sxTalk">0</b></div><div><span>STREAK</span><b id="sxStreak">0</b></div><div><span>YAADEIN</span><b id="sxMem">0</b></div></div>
     <div class="lh">STATUS</div>
     <div class="lstat"><div><b id="lBond">0</b><span>bond</span></div><div><b id="lStreak">0</b><span>streak</span></div><div><b id="lTalks">0</b><span>baatein</span></div><div><b id="lMood">calm</b><span>mood</span></div></div>
     
@@ -534,7 +616,7 @@ nav button b{position:relative}
 <div id="doctor"><div class="dBox"><div class="dHead">◎ SYSTEM SCAN <span id="dVer"></span></div><div id="dList"></div><div id="dSum"></div><button id="dClose">THEEK HAI</button></div></div>
 <script>
 'use strict';
-const APP_VER='8.6';
+const APP_VER='8.7';
 const API='https://generativelanguage.googleapis.com/v1beta/';
 function dayKey(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 /* =============== STORAGE =============== */
@@ -1422,6 +1504,7 @@ if(P)boot();else openSetup();
 <script src="milan.js"></script>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
 <script type="module" src="avatar3d.js"></script>
+<script src="hud.js" defer></script>
 <script>/* v8.2 sakura petals */(()=>{const bg=document.getElementById('bg');if(!bg||matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<14;i++){const p=document.createElement('i');p.className='pt';const sz=7+Math.random()*7;p.style.cssText=`left:${Math.random()*115}%;width:${sz}px;height:${sz*.8}px;animation-duration:${11+Math.random()*13}s;animation-delay:${-Math.random()*20}s`;bg.appendChild(p)}})();</script>
 </body>
 </html>
