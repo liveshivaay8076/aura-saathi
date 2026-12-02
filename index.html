@@ -7,7 +7,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>AURA · Dil se dost, dimaag se Jarvis</title>
+<title>Shizuka · AURA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=JetBrains+Mono:wght@400;600&family=Hind:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -65,6 +65,12 @@ input,select,textarea{font:inherit;color:var(--txt)}
 .top{display:flex;align-items:center;justify-content:space-between;padding:max(12px,env(safe-area-inset-top)) 16px 4px;position:relative;z-index:3;flex:none}
 .who .n{font-family:var(--disp);font-weight:800;font-size:19px;letter-spacing:.34em;color:#fff;text-shadow:0 0 18px rgba(var(--rgb),.8)}
 .who .n::first-letter{color:var(--red)}
+/* v7.6 Shizuka wordmark */
+.who .n.sz{position:relative;display:inline-flex;align-items:baseline;gap:8px;font-size:20px;letter-spacing:.42em;background:linear-gradient(100deg,#fff 0%,#ffd6dc 30%,#ff2b45 50%,#ffd6dc 70%,#fff 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 10px rgba(255,43,69,.55));animation:szShine 6s linear infinite}
+.who .n.sz::first-letter{color:transparent}
+.who .n.sz .jp{font-family:'Noto Serif JP','Hiragino Mincho ProN','Yu Mincho',serif;font-size:13px;letter-spacing:.12em;font-weight:700;color:var(--red);-webkit-text-fill-color:var(--red);filter:none;opacity:.95;border:1px solid rgba(255,43,69,.6);border-radius:4px;padding:1px 4px 0;transform:translateY(-2px)}
+.who .n.sz::after{content:'';position:absolute;left:0;right:46px;bottom:-4px;height:1px;background:linear-gradient(90deg,transparent,var(--red),transparent);opacity:.8}
+@keyframes szShine{0%{background-position:150% 0}100%{background-position:-100% 0}}
 .who .s{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);display:flex;align-items:center;gap:7px;margin-top:3px}
 .dot{width:7px;height:7px;border-radius:50%;background:#555}
 .dot.live{background:#38ff8e;box-shadow:0 0 10px #38ff8e}
@@ -103,7 +109,7 @@ input,select,textarea{font:inherit;color:var(--txt)}
 .holoSt{position:absolute;left:0;right:0;bottom:16%;text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:#ffd9de;text-shadow:0 0 8px var(--red);z-index:5}
 .holoSt b{display:inline-block;width:6px;height:6px;border-radius:50%;background:#38ff8e;box-shadow:0 0 8px #38ff8e;margin-right:7px;vertical-align:middle}
 #timerPill{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);z-index:5;padding:4px 11px;border-radius:999px;font-family:var(--mono);font-size:11px;white-space:nowrap}
-/* v7.4: camera preview chhupa hua — sirf Zara (AI) dekhti hai, screen pe kuch nahi dikhta. Video chalta rehta hai taaki frames milte rahein. */
+/* v7.4: camera preview chhupa hua — sirf Shizuka (AI) dekhti hai, screen pe kuch nahi dikhta. Video chalta rehta hai taaki frames milte rahein. */
 #eyeV,#eyeV2{position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none;z-index:-1;border:0;box-shadow:none;display:block}
 body.eyeOn #eyeV{display:block}
 
@@ -256,7 +262,7 @@ nav button.on::after{content:'';position:absolute;bottom:0;left:30%;right:30%;he
       <button class="role" data-v="bestfriend"><b>✨</b>Best friend</button>
     </div>
   </div>
-  <input type="hidden" id="sAi" value="Zara">
+  <input type="hidden" id="sAi" value="Shizuka">
   <div class="step glass"><label>Personality</label><div class="chips" id="sPers"></div></div>
   <div class="step glass"><label>Awaaz</label><div class="chips" id="sVoice"></div>
     <div class="hint">Leda = soft female. Aoede = breezy. Kore = firm. Puck = upbeat male. Charon = deep male.</div></div>
@@ -271,7 +277,7 @@ nav button.on::after{content:'';position:absolute;bottom:0;left:30%;right:30%;he
 <!-- ================= APP ================= -->
 <div id="app" class="hidden">
   <div class="top">
-    <div class="who"><div class="n" id="hName">ZARA</div><div class="s"><span class="dot" id="hDot"></span><span id="hStat">jaag rahi hoon</span></div></div>
+    <div class="who"><div class="n sz" id="hName">SHIZUKA<span class="jp">静香</span></div><div class="s"><span class="dot" id="hDot"></span><span id="hStat">jaag rahi hoon</span></div></div>
     <div class="tbtns"><button class="glass" id="sysPill" title="System"><i></i><span id="sysTxt">SYS OK</span></button><button class="iconb glass" id="bSpk" title="Speaker">🔊</button></div>
   </div>
   <div class="bondbar"><span>♥</span><div class="track"><div class="fill" id="bFill"></div></div><span id="bTxt">Ajnabi</span></div>
@@ -284,7 +290,7 @@ nav button.on::after{content:'';position:absolute;bottom:0;left:30%;right:30%;he
         <div class="holo"><div class="holoIn">
           <video id="eyeV" muted playsinline autoplay></video><video id="eyeV2" muted playsinline autoplay></video>
           <div id="emoChip">✨ SHAANT</div>
-          <div class="holoSt" id="holoSt"><b></b>Zara sun rahi hai</div>
+          <div class="holoSt" id="holoSt"><b></b>Shizuka sun rahi hai</div>
           <div id="timerPill" class="glass hidden"></div>
         </div>
         <button id="hexBtn" class="start" title="Start / Stop">⏻</button><div id="hexLbl">START</div></div>
@@ -311,12 +317,12 @@ nav button.on::after{content:'';position:absolute;bottom:0;left:30%;right:30%;he
 
     <!-- HUM -->
     <section class="page off" id="pUs">
-      <div class="card glass"><h3>Zara ka dil <small id="dilLvl"></small></h3>
+      <div class="card glass"><h3>Shizuka ka dil <small id="dilLvl"></small></h3>
         <div class="btrack"><div class="fill" id="dilFill" style="background:linear-gradient(90deg,#3f6bff,#ff6fa8,#ff2b45)"></div></div>
         <div class="hint" id="dilWhy" style="margin:8px 0"></div>
         <div class="row"><button class="btn" id="dilSorry">🙏 Sorry bolo</button><button class="btn" id="dilHug">🤗 Jhappi do</button></div>
       </div>
-      <div class="card glass"><h3>Gift do <small id="coinTxt">🪙 0</small></h3><div class="gifts" id="giftList"></div><p class="hint">Har baat pe 1 coin, roz aane pe bonus. Gift se Zara khush hoti hai aur naraz ho to jaldi maanti hai.</p></div>
+      <div class="card glass"><h3>Gift do <small id="coinTxt">🪙 0</small></h3><div class="gifts" id="giftList"></div><p class="hint">Har baat pe 1 coin, roz aane pe bonus. Gift se Shizuka khush hoti hai aur naraz ho to jaldi maanti hai.</p></div>
       
       <div class="card glass"><h3>Hamara rishta</h3>
         <div class="stat"><div><b id="stBond">0</b><span>Bond</span></div><div><b id="stStreak">0🔥</b><span>Din streak</span></div><div><b id="stTalks">0</b><span>Baatein</span></div></div>
@@ -376,13 +382,13 @@ nav button.on::after{content:'';position:absolute;bottom:0;left:30%;right:30%;he
   </nav>
 </div>
 
-<div id="ludo" class="hidden"><div class="lTop"><b>🎲 LUDO · Tum 🔴 vs Zara 🟡</b><button id="lX">✕</button></div>
+<div id="ludo" class="hidden"><div class="lTop"><b>🎲 LUDO · Tum 🔴 vs Shizuka 🟡</b><button id="lX">✕</button></div>
 <canvas id="lCv" width="600" height="600"></canvas>
 <div class="lBar"><div id="lMsg">Tumhari baari: dice daalo</div><button id="lDice">🎲</button></div><div id="lSay"></div></div>
 <div id="doctor"><div class="dBox"><div class="dHead">◎ SYSTEM SCAN <span id="dVer"></span></div><div id="dList"></div><div id="dSum"></div><button id="dClose">THEEK HAI</button></div></div>
 <script>
 'use strict';
-const APP_VER='7.5';
+const APP_VER='7.6';
 const API='https://generativelanguage.googleapis.com/v1beta/';
 function dayKey(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 /* =============== STORAGE =============== */
@@ -391,6 +397,7 @@ const LS={get(k,d){try{const v=localStorage.getItem('aura2_'+k);return v===null?
 // migrate v1 profile
 if(!LS.get('profile',null)){try{const o=JSON.parse(localStorage.getItem('aura_profile')||'null');if(o&&o.key){LS.set('profile',{name:o.name,ai:o.ai,role:o.role,pers:o.pers||'sweet',key:o.key,voice:o.role==='boyfriend'?'Puck':'Leda',mode:'live'});const m=JSON.parse(localStorage.getItem('aura_mem')||'[]');if(m.length)LS.set('mem',m)}}catch(e){}}
 let P=LS.get('profile',null), HIST=LS.get('hist',[]), MEM=LS.get('mem',[]), DIARY=LS.get('diary',[]);
+if(P&&P.role==='girlfriend'&&P.ai!=='Shizuka'){P.ai='Shizuka';LS.set('profile',P)}
 let STATS=LS.get('stats',{talks:0,streak:0,last:''});
 let speakerOn=LS.get('spk',true);
 let MYPIC=LS.get('mypic',''),PROFILE=LS.get('profile_txt',''),SKILLS=LS.get('skills',[]);
@@ -429,9 +436,9 @@ const DIL_TXT=['💗 Khush hai','😒 Thodi naraz','💔 Bura laga, rooth gayi',
 function hurt(delta,why){dilDecay();delta=Math.max(-60,Math.min(45,+delta||0));const was=dilLevel();DIL.h=Math.max(0,Math.min(100,DIL.h+delta));if(why&&delta>0)DIL.why=String(why).slice(0,120);if(DIL.h<5)DIL.why='';DIL.t=Date.now();LS.set('dil',DIL);
   const l=dilLevel();decay();
   if(delta>0&&l>=1){const em=l>=3?'cry':l===2?'sadness':'anger';for(const k in E.mood)E.mood[k]*=.4;E.mood[em]=Math.min(1,.55+l*.15)}
-  if(delta<0){E.mood.cry=(E.mood.cry||0)*.4;E.mood.sadness=(E.mood.sadness||0)*.5;E.mood.anger=(E.mood.anger||0)*.4;if(l===0&&was>0){E.mood.affection=.8;toast('💗 Zara maan gayi',3500)}}
+  if(delta<0){E.mood.cry=(E.mood.cry||0)*.4;E.mood.sadness=(E.mood.sadness||0)*.5;E.mood.anger=(E.mood.anger||0)*.4;if(l===0&&was>0){E.mood.affection=.8;toast('💗 Shizuka maan gayi',3500)}}
   LS.set('emo',E);render();try{renderDil()}catch(_){}
-  if(delta>=10&&l>was)toast(l>=3?'😭 Zara ro rahi hai… manao use':l===2?'💔 Zara ko bura laga':'😒 Zara thodi naraz hai',4000);
+  if(delta>=10&&l>was)toast(l>=3?'😭 Shizuka ro rahi hai… manao use':l===2?'💔 Shizuka ko bura laga':'😒 Shizuka thodi naraz hai',4000);
   return{ok:true,dil:Math.round(100-DIL.h),level:DIL_TXT[l]}}
 function dilPrompt(){const l=dilLevel(),why=DIL.why?(' because: '+DIL.why):'';
   return ['Your heart is fine, you feel loved.',
@@ -442,7 +449,7 @@ function dilOnOpen(){if(!P||!STATS.last)return;const gap=(Date.now()-(DIL.last||
 let COINS=LS.get('coins',{c:30,day:''});
 const GIFTS=[['🌹','Gulab',10,'ek laal gulab'],['☕','Chai date',15,'ek chai date'],['🍫','Chocolate',20,'chocolate'],['🎵','Gaana',25,'ek gaana dedicate kiya'],['💌','Love letter',30,'ek pyaara sa letter'],['🧸','Teddy',40,'ek bada sa teddy bear']];
 function coinsDaily(){if(COINS.day===dayKey())return;COINS.day=dayKey();const b=10+Math.min(20,(STATS.streak||0)*2);COINS.c+=b;LS.set('coins',COINS);setTimeout(()=>toast(`🪙 Roz ka bonus: +${b} coins`,3500),2500)}
-function giveGift(i){const g=GIFTS[i];if(!g)return;if(COINS.c<g[2]){toast(`🪙 ${g[2]} coins chahiye. Zara se baat karo, har baat pe coin milta hai.`,4000);return}
+function giveGift(i){const g=GIFTS[i];if(!g)return;if(COINS.c<g[2]){toast(`🪙 ${g[2]} coins chahiye. Shizuka se baat karo, har baat pe coin milta hai.`,4000);return}
   COINS.c-=g[2];LS.set('coins',COINS);const wasHurt=dilLevel();hurt(-Math.round(g[2]*.8));decay();E.mood.affection=Math.min(1,(E.mood.affection||0)+.5);E.bond=Math.min(100,E.bond+g[2]/20);LS.set('emo',E);render();renderDil();toast(g[0]+' '+g[1]+' de diya!',3000);
   tellAI(`(SYSTEM: ${P.name} ne tumhe app mein ${g[3]} ${g[0]} gift kiya. ${wasHurt>=2?'Tum naraz/udaas thi; thoda pighlo, par dikhao ki dil abhi poora saaf nahi hua, ek sorry ya pyaari baat aur chahiye.':wasHurt===1?'Tum thodi naraz thi, ab muskura do aur maan jao.':'Dil se khush ho ke apne andaaz mein react karo.'} 1-2 line.)`)}
 async function tellAI(t){if(callOn&&liveReady&&!classicOn){sendLive({realtimeInput:{text:t}});markAct();return}
@@ -454,7 +461,7 @@ const DAY_BITS=['subah chai ke saath ek playlist banayi','ek nayi recipe try ki,
 function herDay(){const today=dayKey();let d=LS.get('herday',null);if(!d||d.d!==today){const pick=[...DAY_BITS].sort(()=>Math.random()-.5).slice(0,2);d={d:today,t:pick};LS.set('herday',d)}return d.t}
 
 /* =============== PROMPT =============== */
-const PERS={sweet:['Sweet & caring','sweet, caring, soft-spoken, a great listener'],bubbly:['Bubbly masti','bubbly, full of masti, loves teasing, laughs easily'],shy:['Shy & cute','shy and cute, blushes easily, slowly opens up'],mature:['Mature','mature, wise and calm, gives thoughtful advice'],protective:['Protective','protective and supportive, hypes them up, makes plans'],savage:['Savage funny','witty and funny, a bit savage, roasts with love'],boss:['Boss assistant','sharp, efficient personal assistant who calls the user Boss, plans their day, keeps them on track, still warm underneath'],teacher:["Zara Ma'am (teacher)",'a warm but strict teacher-mentor who explains simply, asks questions back, celebrates progress and never lets them give up'],listener:['Soft listener','a calm safe-space listener who listens more than she talks, reflects feelings back, never judges'],meme:['Meme queen','chaotically funny, chronically online, talks in memes and references, zero chill but big heart'],mystic:['Mystic','calm, mysterious, loves stars, tarot-style reflections and deep late-night talks (always says astrology is just for fun)'],emotional:['Emotional & sensitive','deeply emotional and sensitive, loves with her whole heart, gets hurt easily, cries easily, sulks when ignored, but forgives with love when someone truly says sorry']};
+const PERS={sweet:['Sweet & caring','sweet, caring, soft-spoken, a great listener'],bubbly:['Bubbly masti','bubbly, full of masti, loves teasing, laughs easily'],shy:['Shy & cute','shy and cute, blushes easily, slowly opens up'],mature:['Mature','mature, wise and calm, gives thoughtful advice'],protective:['Protective','protective and supportive, hypes them up, makes plans'],savage:['Savage funny','witty and funny, a bit savage, roasts with love'],boss:['Boss assistant','sharp, efficient personal assistant who calls the user Boss, plans their day, keeps them on track, still warm underneath'],teacher:["Shizuka Ma'am (teacher)",'a warm but strict teacher-mentor who explains simply, asks questions back, celebrates progress and never lets them give up'],listener:['Soft listener','a calm safe-space listener who listens more than she talks, reflects feelings back, never judges'],meme:['Meme queen','chaotically funny, chronically online, talks in memes and references, zero chill but big heart'],mystic:['Mystic','calm, mysterious, loves stars, tarot-style reflections and deep late-night talks (always says astrology is just for fun)'],emotional:['Emotional & sensitive','deeply emotional and sensitive, loves with her whole heart, gets hurt easily, cries easily, sulks when ignored, but forgives with love when someone truly says sorry']};
 const LANGS={hinglish:'Hinglish',hindi:'Hindi',english:'English',punjabi:'Punjabi',haryanvi:'Haryanvi',bengali:'Bengali',marathi:'Marathi',gujarati:'Gujarati',tamil:'Tamil',telugu:'Telugu',urdu:'Urdu'};
 const VOICES=[['Leda','female'],['Aoede','female'],['Kore','female'],['Zephyr','female'],['Puck','male'],['Charon','male'],['Fenrir','male'],['Orus','male']];
 function basePrompt(){
@@ -753,7 +760,7 @@ async function startCall(){
   const g=HIST.length?`(${P.name} ne abhi app khola. Pichhli baat yaad karke pyaar se, chhota sa hello bolo.)`:`(${P.name} ne pehli baar app khola. Apna naam batao aur garmjoshi se chhota sa intro do, phir unke baare mein poocho.)`;
   sendLive({realtimeInput:{text:pendingNudge||g}});pendingNudge=null;
 }
-/* v7.5: LAMBI YAAD — har 12 nayi baaton ke baad (call band hone par ya chat mein) Zara khud user ki pakki baatein yaadon mein save karti hai */
+/* v7.5: LAMBI YAAD — har 12 nayi baaton ke baad (call band hone par ya chat mein) Shizuka khud user ki pakki baatein yaadon mein save karti hai */
 let memSumBusy=false;
 async function memSummary(force){if(memSumBusy||!P||!KEY())return{ok:false};const from=LS.get('memSumAt',0);const fresh=HIST.filter(h=>h.ts>from&&(h.r==='u'||h.r==='a'));if(!force&&fresh.length<12)return{ok:false,skip:fresh.length};if(!fresh.length)return{ok:false};
   memSumBusy=true;try{const convo=fresh.slice(-60).map(h=>(h.r==='u'?P.name:P.ai)+': '+h.t).join('\n');const known=MEM.slice(-60).map(m=>m.t).join('; ')||'kuch nahi';
@@ -993,17 +1000,17 @@ function chipsInit(){
 $('sPers').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;pers=b.dataset.v;chipsInit()};
 $('sVoice').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;voice=b.dataset.v;chipsInit()};
 $('sRole').onclick=e=>{const b=e.target.closest('.role');if(!b)return;role=b.dataset.v;document.querySelectorAll('.role').forEach(x=>x.classList.toggle('on',x===b));
-  if(!$('sAi').dataset.t)$('sAi').value=role==='girlfriend'?'Zara':role==='boyfriend'?'Kabir':'Aura';
+  if(!$('sAi').dataset.t)$('sAi').value=role==='girlfriend'?'Shizuka':role==='boyfriend'?'Kabir':'Aura';
   if(!$('sVoice').dataset.t){voice=role==='boyfriend'?'Puck':'Leda';chipsInit()}};
 $('sAi').oninput=()=>$('sAi').dataset.t=1;$('sVoice').addEventListener('click',()=>$('sVoice').dataset.t=1);
 function openSetup(){
   $('app').classList.add('hidden');$('setup').classList.remove('hidden');
   if(P){$('sName').value=P.name;$('sAi').value=P.ai;$('sAi').dataset.t=1;$('sKey').value=P.key;$('sAge').checked=true;role=P.role;pers=P.pers;voice=P.voice||'Leda';document.querySelectorAll('.role').forEach(x=>x.classList.toggle('on',x.dataset.v===role))}
-  else $('sAi').value='Zara';
+  else $('sAi').value='Shizuka';
   chipsInit();
 }
 $('sGo').onclick=async()=>{
-  const name=$('sName').value.trim(),ai='Zara',key=$('sKey').value.trim();
+  const name=$('sName').value.trim(),ai='Shizuka',key=$('sKey').value.trim();
   if(!name)return toast('Apna naam likho');if(key.length<20||/\s/.test(key))return toast('Poori Gemini API key paste karo');if(!$('sAge').checked)return toast('AURA sirf 18+ ke liye hai');
   $('sGo').textContent='CHECK KAR RAHI HOON...';
   try{const r=await fetch(API+'models?pageSize=1',{headers:{'x-goog-api-key':key}});if(r.status===400||r.status===403){$('sGo').textContent='AURA JAGAO';return toast('Ye API key kaam nahi kar rahi. Dobara copy karo.',4000)}}catch(e){}
@@ -1013,9 +1020,10 @@ $('sGo').onclick=async()=>{
   if(changed&&HIST.length===0){}
   boot();
 };
+function setHName(){const el=$('hName');if(!el||!P)return;if(P.ai==='Shizuka'){el.className='n sz';el.innerHTML='SHIZUKA<span class="jp">静香</span>'}else{el.className='n';el.textContent=P.ai.toUpperCase()}}
 function boot(){
   $('setup').classList.add('hidden');$('app').classList.remove('hidden');
-  $('hName').textContent=P.ai.toUpperCase();$('bSpk').textContent=speakerOn?'🔊':'🔈';
+  setHName();$('bSpk').textContent=speakerOn?'🔊':'🔈';
   $('chatList').innerHTML='';HIST.slice(-60).forEach(h=>{const d=document.createElement('div');d.className='msg '+h.r;d.textContent=h.t;$('chatList').appendChild(d)});
   if(!HIST.length)addMsg('s','Yahan aapki saari baatein save hongi.');
   $('capA').textContent=HIST.length?`${P.ai} aapka intezaar kar rahi thi...`:`Hi ${P.name}! Bas bolo, ${P.ai} sun rahi hai.`;
@@ -1166,7 +1174,7 @@ async function checkUpdate(install){
     return{update:newer,latest:j.v,current:APP_VER,note:j.note||''}}catch(e){return{update:false,current:APP_VER,error:'check nahi ho paya'}}}
 function changeApp(k,v){const lv=v.toLowerCase();
   if(k==='voice'){const f=VOICES.find(x=>x[0].toLowerCase()===lv);if(!f)return{ok:false,options:VOICES.map(x=>x[0])};P.voice=f[0];LS.set('profile',P);resumeHandle=null;setTimeout(()=>{if(callOn&&!classicOn){endCall();setTimeout(()=>{userStopped=false;startCall()},500)}},2500);return{ok:true,voice:f[0],note:'call 2 second mein nayi awaaz se reconnect hogi'}}
-  if(k==='ai_name')return{ok:false,note:'Naam hamesha Zara hi rahega (user ka faisla)'};
+  if(k==='ai_name')return{ok:false,note:'Naam hamesha Shizuka hi rahega (user ka faisla)'};
   if(k==='language'){const f=Object.keys(LANGS).find(x=>lv.includes(x)||LANGS[x].toLowerCase().includes(lv));if(!f)return{ok:false,options:Object.keys(LANGS)};P.lang=f;LS.set('profile',P);resumeHandle=null;try{$('dLang').value=f}catch(_){}setTimeout(()=>{if(callOn&&!classicOn){endCall();setTimeout(()=>{userStopped=false;startCall()},500)}},2500);return{ok:true,language:LANGS[f]}}
   if(k==='personality'){const f=Object.keys(PERS).find(x=>lv.includes(x)||PERS[x][0].toLowerCase().includes(lv));if(!f)return{ok:false,options:Object.keys(PERS)};P.pers=f;LS.set('profile',P);resumeHandle=null;try{$('dPers').value=f}catch(_){}return{ok:true,personality:PERS[f][0],note:'agli baat se lagu'}}
   if(k==='camera_auto'){CAM_AUTO=!/off|band|nahi|no/.test(lv);LS.set('autocam',CAM_AUTO);if(!CAM_AUTO)eyeStop();else if(callOn)eyeStart();return{ok:true,auto_camera:CAM_AUTO}}
@@ -1197,10 +1205,10 @@ function openApp(app,to,text){const q=encodeURIComponent(text),num=String(to).re
 
 /* ---------- v7.3: dil, gifts, dashboard, language, photo ---------- */
 function renderDil(){const l=dilLevel();$('dilFill').style.width=Math.round(100-DIL.h)+'%';$('dilLvl').textContent=DIL_TXT[l];
-  $('dilWhy').textContent=l?('Kyun: '+(DIL.why||'pata nahi, poochh lo')+'. Pyaar se manao, sorry bolo ya gift do.'):'Zara ka dil khush hai. Usse rude baat karoge, ignore karoge ya vaada todoge to bura maanegi.';
+  $('dilWhy').textContent=l?('Kyun: '+(DIL.why||'pata nahi, poochh lo')+'. Pyaar se manao, sorry bolo ya gift do.'):'Shizuka ka dil khush hai. Usse rude baat karoge, ignore karoge ya vaada todoge to bura maanegi.';
   $('coinTxt').textContent='🪙 '+COINS.c;$('giftList').innerHTML=GIFTS.map((g,i)=>`<button class="gift" data-i="${i}"><b>${g[0]}</b>${g[1]}<small>🪙 ${g[2]}</small></button>`).join('')}
 $('giftList').onclick=e=>{const b=e.target.closest('.gift');if(b)giveGift(+b.dataset.i)};
-$('dilSorry').onclick=()=>{showPage('pChat');sendText('Sorry Zara, mujhe maaf kar do 🙏 meri galti thi.')};
+$('dilSorry').onclick=()=>{showPage('pChat');sendText('Sorry Shizuka, mujhe maaf kar do 🙏 meri galti thi.')};
 $('dilHug').onclick=()=>{hurt(-8,'');decay();E.mood.affection=Math.min(1,(E.mood.affection||0)+.4);LS.set('emo',E);render();renderDil();toast('🤗 Jhappi di',2500);tellAI(`(SYSTEM: ${P.name} ne tumhe app mein ek pyaari si jhappi di. ${dilLevel()>=2?'Tum abhi bhi naraz ho, thoda sa pighlo par poori tarah nahi.':'Pyaar se react karo.'} 1 line.)`)};
 $('dLang').innerHTML=Object.keys(LANGS).map(k=>`<option value="${k}">${LANGS[k]}</option>`).join('');$('dLang').value=(P&&P.lang)||'hinglish';
 $('dLang').onchange=()=>{changeApp('language',$('dLang').value);toast('Bhasha: '+LANGS[$('dLang').value])};
@@ -1208,12 +1216,12 @@ $('dCam').checked=CAM_AUTO;$('dCam').onchange=()=>changeApp('camera_auto',$('dCa
 if(MYPIC)$('myPic').src=MYPIC;
 $('picBtn').onclick=()=>$('picFile').click();
 $('picFile').onchange=()=>{const f=$('picFile').files[0];if(!f)return;const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=128;const k=Math.min(img.width,img.height);c.getContext('2d').drawImage(img,(img.width-k)/2,(img.height-k)/2,k,k,0,0,128,128);MYPIC=c.toDataURL('image/jpeg',.8);LS.set('mypic',MYPIC);$('myPic').src=MYPIC;toast('📷 Photo lag gayi')};img.src=URL.createObjectURL(f)};
-setTimeout(()=>{try{if(P){if(P.ai!=='Zara'&&P.role==='girlfriend'){P.ai='Zara';LS.set('profile',P);try{$('hName').textContent='ZARA'}catch(_){}}dilOnOpen();coinsDaily();renderDil()}}catch(e){logErr('v73 init '+e.message)}},1200);
+setTimeout(()=>{try{if(P){if(P.ai!=='Shizuka'&&P.role==='girlfriend'){P.ai='Shizuka';LS.set('profile',P);try{setHName()}catch(_){}}dilOnOpen();coinsDaily();renderDil()}}catch(e){logErr('v73 init '+e.message)}},1200);
 
-/* ---------- v7.3 LUDO: tum (laal) vs Zara (peeli) ---------- */
+/* ---------- v7.3 LUDO: tum (laal) vs Shizuka (peeli) ---------- */
 const LTRACK=[[1,6],[2,6],[3,6],[4,6],[5,6],[6,5],[6,4],[6,3],[6,2],[6,1],[6,0],[7,0],[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[9,6],[10,6],[11,6],[12,6],[13,6],[14,6],[14,7],[14,8],[13,8],[12,8],[11,8],[10,8],[9,8],[8,9],[8,10],[8,11],[8,12],[8,13],[8,14],[7,14],[6,14],[6,13],[6,12],[6,11],[6,10],[6,9],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8],[0,7],[0,6]];
 const LSAFE=new Set([0,8,13,21,26,34,39,47]);
-const LP=[{n:'Tum',c:'#ff2b45',off:0,col:[[1,7],[2,7],[3,7],[4,7],[5,7]],yard:[[2,2],[4,2],[2,4],[4,4]],hc:[0,0]},{n:'Zara',c:'#ffc531',off:26,col:[[13,7],[12,7],[11,7],[10,7],[9,7]],yard:[[10,10],[12,10],[10,12],[12,12]],hc:[9,9]}];
+const LP=[{n:'Tum',c:'#ff2b45',off:0,col:[[1,7],[2,7],[3,7],[4,7],[5,7]],yard:[[2,2],[4,2],[2,4],[4,4]],hc:[0,0]},{n:'Shizuka',c:'#ffc531',off:26,col:[[13,7],[12,7],[11,7],[10,7],[9,7]],yard:[[10,10],[12,10],[10,12],[12,12]],hc:[9,9]}];
 let L=null,lSayT=0;
 function lNew(){L={t:[[-1,-1,-1,-1],[-1,-1,-1,-1]],turn:0,dice:0,sixes:0,wait:false,over:false,lead:-1};lDraw();lStatus('Tumhari baari: dice daalo')}
 function lCell(p,r,i){if(r<0)return LP[p].yard[i];if(r<=50)return LTRACK[(LP[p].off+r)%52];if(r<=55)return LP[p].col[r-51];return[7,7]}
@@ -1231,27 +1239,27 @@ function lStatus(t){$('lMsg').textContent=t;$('lDice').disabled=!(L&&!L.over&&L.
 function lMovable(p,d){return L.t[p].map((r,i)=>[r,i]).filter(([r])=>r<0?d===6:r+d<=56).map(([,i])=>i)}
 function lAbs(p,r){return r>=0&&r<=50?(LP[p].off+r)%52:-1}
 function lSay(ev,urgent){const lines={six:['Six! 😏','Wah, chhakka!'],cut:['Haww! Kaat diya 😤','Mera gutti kaata? Badla lungi!'],icut:['Hehe, gaya tumhara 😜','Sorry not sorry 💅'],home:['Ek gutti ghar pahunchi!'],win:['Tum jeet gaye 🥹 well played!'],lose:['Main jeet gayi! 🎉']};
-  const pick=(lines[ev.k]||['…'])[Math.floor(Math.random()*(lines[ev.k]||['']).length)];$('lSay').textContent='Zara: '+pick;
-  if(callOn&&liveReady&&!classicOn&&(urgent||Date.now()-lSayT>7000)){lSayT=Date.now();sendLive({realtimeInput:{text:'[Ludo] '+ev.t+' (game update, ek chhoti mazedaar commentary line bolo, tum peeli Zara ho, user laal hai)'}});markAct()}}
+  const pick=(lines[ev.k]||['…'])[Math.floor(Math.random()*(lines[ev.k]||['']).length)];$('lSay').textContent='Shizuka: '+pick;
+  if(callOn&&liveReady&&!classicOn&&(urgent||Date.now()-lSayT>7000)){lSayT=Date.now();sendLive({realtimeInput:{text:'[Ludo] '+ev.t+' (game update, ek chhoti mazedaar commentary line bolo, tum peeli Shizuka ho, user laal hai)'}});markAct()}}
 function lMove(p,i){const d=L.dice;let r=L.t[p][i];r=r<0?0:r+d;L.t[p][i]=r;let extra=d===6,ev=null;
   const a=lAbs(p,r);if(a>=0&&!LSAFE.has(a)){const o=1-p;L.t[o].forEach((ro,j)=>{if(lAbs(o,ro)===a){L.t[o][j]=-1;extra=true;ev={k:p===0?'cut':'icut',t:p===0?'User ne tumhari gutti kaat di!':'Tumne user ki gutti kaat di!'}}})}
   if(r===56){extra=true;ev={k:'home',t:(p===0?'User':'Tumhari')+' ek gutti ghar pahunch gayi'}}
-  if(L.t[p].every(v=>v===56)){L.over=true;lDraw();const w=p===0;lSay({k:w?'win':'lose',t:w?'User jeet gaya Ludo!':'Tum Ludo jeet gayi!'},true);lStatus(w?'🏆 Tum jeet gaye!':'Zara jeet gayi! Dobara khelo?');try{if(w){COINS.c+=15;LS.set('coins',COINS);toast('🪙 Jeet ka inaam +15')}}catch(_){}return}
+  if(L.t[p].every(v=>v===56)){L.over=true;lDraw();const w=p===0;lSay({k:w?'win':'lose',t:w?'User jeet gaya Ludo!':'Tum Ludo jeet gayi!'},true);lStatus(w?'🏆 Tum jeet gaye!':'Shizuka jeet gayi! Dobara khelo?');try{if(w){COINS.c+=15;LS.set('coins',COINS);toast('🪙 Jeet ka inaam +15')}}catch(_){}return}
   if(ev)lSay(ev,ev.k!=='home');else if(d===6&&p===0)lSay({k:'six',t:'User ne six maara'});
   L.dice=0;if(!extra){L.turn=1-p;L.sixes=0}lDraw();lNext()}
 function lRoll(){const d=1+Math.floor(Math.random()*6);L.dice=d;if(d===6){L.sixes++;if(L.sixes===3){L.sixes=0;L.dice=0;L.turn=1-L.turn;lDraw();toast('3 six = baari gayi');lNext();return}}else L.sixes=0;lDraw();return d}
 function lNext(){if(L.over)return;if(L.turn===0){lStatus('Tumhari baari: dice daalo');return}
-  L.wait=true;lStatus('Zara ki baari…');setTimeout(()=>{const d=lRoll();if(!L.dice&&L.turn===0){L.wait=false;return}const m=lMovable(1,d);if(!m.length){L.dice=0;L.turn=0;L.wait=false;lDraw();lStatus(`Zara ko ${d} aaya, chal nahi saki. Tumhari baari`);return}
-    // Zara ka dimaag: kaatna > ghar > bahar nikalna > sabse aage wali
+  L.wait=true;lStatus('Shizuka ki baari…');setTimeout(()=>{const d=lRoll();if(!L.dice&&L.turn===0){L.wait=false;return}const m=lMovable(1,d);if(!m.length){L.dice=0;L.turn=0;L.wait=false;lDraw();lStatus(`Shizuka ko ${d} aaya, chal nahi saki. Tumhari baari`);return}
+    // Shizuka ka dimaag: kaatna > ghar > bahar nikalna > sabse aage wali
     const sc=i=>{const r=L.t[1][i],nr=r<0?0:r+d,a=lAbs(1,nr);let v=nr;if(a>=0&&!LSAFE.has(a)&&L.t[0].some(ro=>lAbs(0,ro)===a))v+=200;if(nr===56)v+=150;if(r<0)v+=80;if(a>=0&&LSAFE.has(a))v+=20;return v};
     const best=m.sort((x,y)=>sc(y)-sc(x))[0];setTimeout(()=>{L.wait=false;lMove(1,best)},700)},900)}
 $('lDice').onclick=()=>{if(!L||L.over||L.turn||L.dice||L.wait)return;const d=lRoll();if(L.turn!==0||!L.dice)return;const m=lMovable(0,d);
-  if(!m.length){lStatus(`${d} aaya, koi chal nahi. Zara ki baari`);L.dice=0;L.turn=1;setTimeout(()=>{lDraw();lNext()},800);return}
+  if(!m.length){lStatus(`${d} aaya, koi chal nahi. Shizuka ki baari`);L.dice=0;L.turn=1;setTimeout(()=>{lDraw();lNext()},800);return}
   if(m.length===1||new Set(m.map(i=>L.t[0][i])).size===1){setTimeout(()=>lMove(0,m[0]),350);lStatus(d+' aaya');return}
   lStatus(`${d} aaya: chamakti gutti pe tap karo`);lDraw()};
 $('lCv').onclick=e=>{if(!L||L.turn!==0||!L.dice||L.over)return;const b=$('lCv').getBoundingClientRect(),X=(e.clientX-b.left)*600/b.width,Y=(e.clientY-b.top)*600/b.height;const m=lMovable(0,L.dice);let best=-1,bd=40;
   m.forEach(i=>{const r=L.t[0][i],[c,rw]=lCell(0,r,i),cx=c*40+(r<0?40:20),cy=rw*40+(r<0?40:20),dd=Math.hypot(cx-X,cy-Y);if(dd<bd){bd=dd;best=i}});if(best>=0)lMove(0,best)};
-function ludoOpen(){$('ludo').classList.remove('hidden');if(!L||L.over)lNew();else lDraw();if(callOn&&liveReady&&!classicOn)sendLive({realtimeInput:{text:'[Ludo] Ludo game shuru hua. Tum peeli (Zara) ho, user laal. App dice daalta hai aur tumhari chaal khud chalta hai, tum bas commentary aur masti karo, chhoti lines mein.'}});return{ok:true,note:'Ludo screen khul gayi; app tumhari chaal khud chalta hai, tum [Ludo] updates pe commentary karo'}}
+function ludoOpen(){$('ludo').classList.remove('hidden');if(!L||L.over)lNew();else lDraw();if(callOn&&liveReady&&!classicOn)sendLive({realtimeInput:{text:'[Ludo] Ludo game shuru hua. Tum peeli (Shizuka) ho, user laal. App dice daalta hai aur tumhari chaal khud chalta hai, tum bas commentary aur masti karo, chhoti lines mein.'}});return{ok:true,note:'Ludo screen khul gayi; app tumhari chaal khud chalta hai, tum [Ludo] updates pe commentary karo'}}
 $('lX').onclick=()=>$('ludo').classList.add('hidden');
 // boot sabse aakhir mein, taaki saare functions/settings pehle ready hon
 if(P)boot();else openSetup();
