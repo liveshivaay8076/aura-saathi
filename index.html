@@ -115,6 +115,19 @@ body.eyeOn #eyeV{display:block}
 
 body.eyeDual #eyeV2{display:block}
 #eyeBtn,#flipBtn{display:none!important}
+#vstudio{position:fixed;inset:0;z-index:61;background:radial-gradient(circle at 50% 20%,#2a0509,#050102);display:flex;flex-direction:column;padding:10px 12px;gap:8px;color:#fff;overflow-y:auto}
+#vstudio.hidden{display:none}.vsTop{display:flex;justify-content:space-between;align-items:center;font-size:14px;letter-spacing:.06em}
+#vsX{background:none;border:1px solid var(--line);color:#fff;border-radius:50%;width:34px;height:34px}
+#vsEmpty{flex:1;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;font-size:14px;opacity:.95}
+#vsWork{flex-direction:column;gap:8px}.vsStage{position:relative;width:100%;max-height:46vh;display:flex;justify-content:center;background:#000;border-radius:14px;overflow:hidden;box-shadow:0 0 24px rgba(var(--rgb),.3)}
+#vsV{max-width:100%;max-height:46vh;display:block}.vsTxt{position:absolute;left:0;right:0;text-align:center;font-weight:800;font-size:22px;text-shadow:0 2px 6px #000;padding:0 10px}.vsTxt.top{top:12px}.vsTxt.middle{top:45%}.vsTxt.bottom{bottom:18px}
+#vsTL{position:relative;height:34px;border-radius:8px;background:rgba(255,255,255,.06);border:1px solid var(--line);cursor:pointer}.vsSeg{position:absolute;top:3px;bottom:3px;background:linear-gradient(90deg,#ff2b45,#ff7a3c);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+#vsHead{position:absolute;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 6px #fff}#vsInfo{font-size:12px;opacity:.8}
+.vsRow{display:flex;gap:6px;flex-wrap:wrap}.vsRow button,.vsBtn{background:rgba(255,255,255,.06);border:1px solid var(--line);color:#fff;border-radius:999px;padding:8px 12px;font-size:13px;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.vsRow button.on{background:linear-gradient(90deg,#ff2b45,#ff7a3c);border-color:transparent}.vsBtn.big{background:linear-gradient(90deg,#ff2b45,#ff7a3c);border:0;font-weight:700;padding:11px 16px}
+#vsQ{flex:1;min-width:0}#vsProg{display:none;height:6px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}#vsBar{height:100%;width:0;background:linear-gradient(90deg,#ff2b45,#ffb347)}
+#vsSay{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:rgba(20,4,8,.92);border:1px solid var(--line);padding:9px 14px;border-radius:999px;font-size:13px;opacity:0;transition:.3s;pointer-events:none;z-index:62}#vsSay.on{opacity:1}
+.vsHint{font-size:12px;opacity:.7;line-height:1.5}
 #ludo{position:fixed;inset:0;z-index:60;background:radial-gradient(circle at 50% 30%,#2a0509,#050102);display:flex;flex-direction:column;align-items:center;padding:12px;gap:10px}
 #ludo.hidden{display:none}.lTop{width:100%;max-width:520px;display:flex;justify-content:space-between;align-items:center;color:#fff;font-size:14px;letter-spacing:.06em}
 #lX{background:none;border:1px solid var(--line);color:#fff;border-radius:50%;width:34px;height:34px}
@@ -343,6 +356,7 @@ nav button.on::after{content:'';position:absolute;bottom:0;left:30%;right:30%;he
         <div class="row" style="align-items:center;margin-bottom:10px"><img id="myPic" alt="" style="width:56px;height:56px;border-radius:50%;object-fit:cover;border:1px solid var(--red);background:#1a0508;flex:none"><button class="btn" id="picBtn">📷 Apni photo lagao</button><input type="file" id="picFile" accept="image/*" hidden></div>
         <textarea class="inp" id="profTxt" placeholder="Jaise: Main Sonipat se hoon, mujhe chai aur purane gaane pasand hain, mera birthday 15 Aug hai, mujhe pyaar se Shivu bulao..."></textarea>
         <p class="hint">Ya bolo: "meri profile mein likh lo ki mera goal NEET hai".</p></div>
+      <div class="card glass"><h3>🎬 Video Studio <small>bol ke clip aur edit</small></h3><div class="row"><button class="btn" id="bVS">🎬 Studio kholo</button></div><p class="hint">Bolo: "Shizuka, is video ka best part dhundo aur romantic filter laga ke video bana do".</p></div>
       <div class="card glass"><h3>Yaadein <small>jo use yaad hai</small></h3><div id="memList"></div>
         <div class="row" style="margin-top:6px"><input class="inp" id="memAdd" placeholder="Khud se kuch yaad karwao..."><button class="btn" id="memAddB" style="flex:none;width:52px">＋</button></div></div>
       <div class="card glass"><h3>Skills <small>jo usne seekhi</small></h3><div id="skillList"></div>
@@ -382,13 +396,25 @@ nav button.on::after{content:'';position:absolute;bottom:0;left:30%;right:30%;he
   </nav>
 </div>
 
+<div id="vstudio" class="hidden"><div class="vsTop"><b>🎬 SHIZUKA VIDEO STUDIO</b><button id="vsX">✕</button></div>
+<div id="vsEmpty"><div style="font-size:42px">🎬</div><div>Phone se video chuno ya abhi record karo.<br>Phir bas bolo: "best part dhundo", "10 se 25 second ka clip", "slow karo", "romantic filter", "text likho", "video banao".</div>
+<div class="vsRow" style="justify-content:center"><button class="vsBtn big" id="vsPick">📂 Video chuno</button><button class="vsBtn" id="vsRec2">⏺ Record</button></div></div>
+<div id="vsWork" style="display:none"><div class="vsStage"><video id="vsV" playsinline></video><div id="vsTxt" class="vsTxt bottom"></div></div>
+<div id="vsTL"></div><div id="vsInfo"></div>
+<div class="vsRow"><button id="vsPlay">▶ Dekho</button><button id="vsMark">✂ Yahan se</button><button id="vsUndo">↩ Undo</button><button id="vsTxtB">🔤 Text</button><button id="vsPick2">📂 Doosri</button><button id="vsRec">⏺ Record</button></div>
+<div class="vsRow"><input class="inp" id="vsQ" placeholder="Kya dhundu? jaise: hasne wala hissa"><button class="vsBtn" id="vsAI">✨ Dhundo</button></div>
+<div class="vsRow" id="vsFil"></div><div class="vsRow" id="vsSpd"></div>
+<div id="vsProg"><div id="vsBar"></div></div>
+<div class="vsRow"><button class="vsBtn big" id="vsExp">💾 Video banao</button><a class="vsBtn" id="vsDl" style="display:none">⬇ Download</a><button class="vsBtn" id="vsShare" style="display:none">📤 Share</button></div>
+<div class="vsHint">Call chalu rakho aur bol ke edit karwao. YouTube ya kisi aur ki live stream yahan nahi khulti, sirf tumhari phone ki video ya recording.</div></div>
+<input type="file" id="vsFile" accept="video/*" hidden><div id="vsSay"></div></div>
 <div id="ludo" class="hidden"><div class="lTop"><b>🎲 LUDO · Tum 🔴 vs Shizuka 🟡</b><button id="lX">✕</button></div>
 <canvas id="lCv" width="600" height="600"></canvas>
 <div class="lBar"><div id="lMsg">Tumhari baari: dice daalo</div><button id="lDice">🎲</button></div><div id="lSay"></div></div>
 <div id="doctor"><div class="dBox"><div class="dHead">◎ SYSTEM SCAN <span id="dVer"></span></div><div id="dList"></div><div id="dSum"></div><button id="dClose">THEEK HAI</button></div></div>
 <script>
 'use strict';
-const APP_VER='7.8';
+const APP_VER='8.1';
 const API='https://generativelanguage.googleapis.com/v1beta/';
 function dayKey(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 /* =============== STORAGE =============== */
@@ -524,12 +550,14 @@ const TOOL_DECL=[
  {name:'save_skill',description:'Learn a reusable skill/routine the user teaches: name, when to use it (trigger words/situation) and the steps (which tools to call, what to say). E.g. gym mode -> set_reminder 45 min + motivate.',parameters:{type:'OBJECT',properties:{name:{type:'STRING'},when:{type:'STRING'},steps:{type:'STRING'}},required:['name','steps']}},
  {name:'forget_skill',description:'Delete a learned skill.',parameters:{type:'OBJECT',properties:{name:{type:'STRING'}},required:['name']}},
  {name:'camera',description:'Your eyes. Camera is ON automatically during calls (front + back). action on = both cameras, front = only selfie camera, back = only back camera, flip, screen = share PC screen, off = stop (only when user asks). Every photo has a label saying which camera.',parameters:{type:'OBJECT',properties:{action:{type:'STRING',enum:['on','off','front','back','flip','screen']}},required:['action']}},
+ {name:'video_edit',description:'Shizuka Video Studio: clip and edit a video from the user phone by voice. action: open (studio kholo), pick (gallery se video chunwao), record / stop_record (camera se record), find (AI dhunde best/funny/romantic part; query me batao kya chahiye), clip (sirf start-end rakho), add_clip (ek aur hissa jodo), cut (start-end hatao), speed (value 0.25-4), filter (value: none, warm, cool, bw, vintage, dreamy, romantic, bright), text (value = likhna, position top/middle/bottom), mute (value on/off), play (preview), undo, reset, export (final video banao aur phone mein save), status, close. Times seconds mein. YouTube/live stream se clip nahi ho sakta.',parameters:{type:'OBJECT',properties:{action:{type:'STRING',enum:['open','pick','record','stop_record','find','clip','add_clip','cut','speed','filter','text','mute','play','undo','reset','export','status','close']},start:{type:'NUMBER'},end:{type:'NUMBER'},value:{type:'STRING'},query:{type:'STRING'},position:{type:'STRING',enum:['top','middle','bottom']}},required:['action']}},
  {name:'go_tab',description:'Open a screen of the app for the user.',parameters:{type:'OBJECT',properties:{tab:{type:'STRING',enum:['call','chat','hum','yaadein','setting']}},required:['tab']}},
 ];
 async function runTool(name,a){
   a=a||{};
   switch(name){
     case 'play_ludo':return ludoOpen();
+    case 'video_edit':return (typeof videoTool==='function')?await videoTool(a):{error:'studio load nahi hua'};
     case 'set_hurt':{DIL.toolAt=Date.now();LS.set('dil',DIL);return hurt(+a.change||0,a.reason)}
     case 'set_emotion':{const em=EMO[a.emotion]?a.emotion:'calm';decay();for(const k in E.mood)E.mood[k]*=.5;E.mood[em]=Math.max(.2,Math.min(1,+a.intensity||.7));LS.set('emo',E);render();return{ok:true}}
     case 'set_reminder':{let at;const rep=a.repeat==='daily'?'daily':'';const tm=String(a.at||'').trim().match(/^(\d{1,2})[:.](\d{2})$/);
@@ -884,11 +912,13 @@ const ACTS=[
 ['📖 Kahani','Ek chhoti si pyaari kahani sunao.'],
 ['🌙 Bedtime','(ACTIVITY Bedtime: bahut dheere, naram awaaz; pehle poocho kahani chahiye ya saans wali exercise; shaant, lambi, bina darr wali kahani apne aap sunati raho; koi sawaal nahi.)'],
 ['🎲 Ludo','LUDO'],
+['🎬 Video edit','VSTUDIO'],
 ['👁 Dekho','(ACTIVITY Camera: camera se jo dikh raha hai uske baare mein batao. Label/bill/medicine padh sakti ho, homework step by step samjhao, outfit/kamra advice, cheez pehchano. Dhundhla ho to bolo paas lao. Kuch bhi bana ke mat bolo. Dawai/health par doctor se confirm karne ko bolo.)']
 ];
 
 $('acts').innerHTML=ACTS.map((a,i)=>`<button class="act glass" data-i="${i}">${a[0]}</button>`).join('');
-$('acts').onclick=async e=>{const b=e.target.closest('.act');if(!b)return;const t=ACTS[b.dataset.i][1];if(t==='LUDO'){ludoOpen();return}if(/^\(ACTIVITY/.test(t)){if(!callOn){userStopped=false;await startCall();await new Promise(r=>setTimeout(r,1500))}if(/Camera/.test(t)&&!eyeStream)await eyeStart();toast(ACTS[b.dataset.i][0]+' shuru',2500);tellAI(t.replace(')',' Chhota aur mazedaar rakho.)'))}else if(!liveReady){await startCall();setTimeout(()=>sendText(t),1200)}else sendText(t)};
+try{$('bVS').onclick=()=>vstudioOpen()}catch(_){}
+$('acts').onclick=async e=>{const b=e.target.closest('.act');if(!b)return;const t=ACTS[b.dataset.i][1];if(t==='LUDO'){ludoOpen();return}if(t==='VSTUDIO'){vstudioOpen();if(callOn&&liveReady&&!classicOn)sendLive({realtimeInput:{text:'[Video Studio] User ne video studio khola. Pyaar se batao ki video chunein ya record karein, phir bol ke edit karwa sakte hain (video_edit tool).'}});return}if(/^\(ACTIVITY/.test(t)){if(!callOn){userStopped=false;await startCall();await new Promise(r=>setTimeout(r,1500))}if(/Camera/.test(t)&&!eyeStream)await eyeStart();toast(ACTS[b.dataset.i][0]+' shuru',2500);tellAI(t.replace(')',' Chhota aur mazedaar rakho.)'))}else if(!liveReady){await startCall();setTimeout(()=>sendText(t),1200)}else sendText(t)};
 // pehla touch kahin bhi ho (tab, chehra, button) to awaaz jag jaye: alag 'Tap karo' screen ki zarurat kam
 document.addEventListener('pointerdown',e=>{if(!P||callOn||userStopped||!$('setup').classList.contains('hidden')||/[?&](test|demo)=1/.test(location.search))return;if(e.target.closest&&e.target.closest('#doctor,#testOut,#sosCard,#hexBtn,#sysPill,#pMe,#pUs,#ludo,nav'))return;try{ensureOut();outCtx.resume()}catch(_){};setTimeout(()=>{if(!callOn)startCall()},50)},{capture:true});
 $('sosX').onclick=()=>$('sosCard').classList.add('hidden');
@@ -900,7 +930,7 @@ $('bNotif').onclick=async()=>{if(!('Notification' in window))return toast('Is br
 let instEvt=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;$('pwaHint').textContent='Ready: ek tap mein install ho jayegi.'});
 $('bInstall').onclick=async()=>{if(instEvt){instEvt.prompt();const c=await instEvt.userChoice;instEvt=null;toast(c.outcome==='accepted'?'Install ho gayi 🎉':'Theek hai, baad mein')}else toast('Chrome menu (⋮) → "Add to Home screen" dabao',4500)};
 // Netlify ka injected HUD/badge (/.netlify/scripts/hud) nav ke upar aata hai: app ke bahar ka koi bhi naya fixed element chhupa do
-(()=>{const OK=new Set(['bg','grain','toast','testOut','setup','app','sosCard','doctor','ludo']);const hide=el=>{if(el.nodeType!==1||OK.has(el.id)||/^(SCRIPT|STYLE|LINK|NOSCRIPT)$/.test(el.tagName))return;el.style.setProperty('display','none','important')};
+(()=>{const OK=new Set(['bg','grain','toast','testOut','setup','app','sosCard','doctor','ludo','vstudio','vsCanvas']);const hide=el=>{if(el.nodeType!==1||OK.has(el.id)||/^(SCRIPT|STYLE|LINK|NOSCRIPT)$/.test(el.tagName))return;el.style.setProperty('display','none','important')};
   new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(hide))).observe(document.body,{childList:true});[...document.body.children].forEach(hide);
   new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1&&n.tagName!=='SCRIPT'&&n.tagName!=='STYLE'&&n.tagName!=='LINK'&&n.tagName!=='META'&&n.tagName!=='TITLE')n.style.setProperty('display','none','important')}))).observe(document.documentElement,{childList:true})})();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
@@ -1040,7 +1070,7 @@ window.__aura={liveSetup,LIVE_MODELS,basePrompt,bytesToB64,b64ToBytes,playPCM16,
 const VISION_NOTE=`
 
 VISION: Call ke dauraan camera apne aap on rehta hai aur tumhe har second photo milti hai. Photo pe label hota hai: 'PEECHE' = user ke saamne kya hai (log, cheezein, jagah, kya ho raha hai), 'AAGE' = user ka chehra (expression se mood samjho: thaka, khush, udaas, ro raha). Kabhi dono ek photo mein side-by-side, kabhi baari baari. Har second commentary mat karo: jab poocha jaye, ya kuch naya/interesting/khatarnak dikhe, ya user ka chehra udaas lage tab naturally bolo. Kaun hai poocha jaye aur tum nahi jaanti to andaza mat lagao, poocho 'ye kaun hai?' aur user bataye to unka look aur naam save_memory karo, agli baar pehchanne ki koshish karo (pakka na ho to 'shayad' bolo). Andhera/dhundhla ho to bolo. Bina photo ke kabhi mat bolo ki tum dekh sakti ho. User bole camera band to camera off; 'sirf aage/peeche wala' to front/back.
-VOICE CONTROL (sab bol ke): reminders aur roz ke routines (set_reminder: minutes ya at=HH:MM, repeat=daily), delete_reminder; diary; mausam; Google search (live news/score); doosre apps (open_app: button aata hai, user ek tap karta hai, tum khud message nahi bhejti); app ki screen kholna (go_tab); awaaz/naam/mode/speaker badalna (change_app); user ki permanent profile (update_profile); nayi skill seekhna (save_skill) aur bhoolna (forget_skill); self_check aur app_update.
+VOICE CONTROL (sab bol ke): video studio (video_edit: user ki phone video se best part dhundo, clip, cut, speed, filter, text, mute, export; YouTube/live stream nahi); reminders aur roz ke routines (set_reminder: minutes ya at=HH:MM, repeat=daily), delete_reminder; diary; mausam; Google search (live news/score); doosre apps (open_app: button aata hai, user ek tap karta hai, tum khud message nahi bhejti); app ki screen kholna (go_tab); awaaz/naam/mode/speaker badalna (change_app); user ki permanent profile (update_profile); nayi skill seekhna (save_skill) aur bhoolna (forget_skill); self_check aur app_update.
 SKILLS: Jab user koi routine sikhaye ("jab main X bolu to Y karna") to save_skill karo. Jab kisi skill ka trigger aaye to uske steps follow karo aur zaroori tools chalao.
 ROUTINE FIRE: "(SYSTEM: routine...)" aaye to wo kaam abhi karo (jaise good morning ho to pyaar se uthao), phir chhota rakho.
 SELF-CARE: kuch kaam na kare / bug ho to self_check chalao aur result apne andaaz mein batao. Apna code tum khud nahi likh sakti; bade naye feature ke liye pyaar se batao ki Hark se bolo.`;
@@ -1265,6 +1295,7 @@ $('lX').onclick=()=>$('ludo').classList.add('hidden');
 if(P)boot();else openSetup();
 
 </script>
+<script src="vstudio.js"></script>
 <script src="core3d.js"></script>
 </body>
 </html>
