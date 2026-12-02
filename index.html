@@ -563,7 +563,7 @@ nav button.on::after{background:var(--red)!important;box-shadow:0 0 10px var(--r
  .gGrid .g{height:76px!important}
 }
 
-@media (min-width:980px){.toast,#toast{top:110px!important}}
+@media (min-width:980px){#toast{top:110px!important;opacity:0;transition:transform .45s,opacity .3s!important}#toast.show{opacity:1}}
 </style>
 </head>
 <body>
