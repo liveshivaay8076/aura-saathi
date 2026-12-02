@@ -68,7 +68,7 @@ async function recordPass(mode){ // mode 'canvas' (filter+text ke saath) ya 'dir
  if(AX)AX.g.gain.value=1;v.muted=!!ED.mute;v.playbackRate=ED.speed;
  let drawing=true;const draw=()=>{if(!drawing||!x)return;try{x.filter=FILTERS[ED.filter]||'none';x.drawImage(v,0,0,c.width,c.height);x.filter='none';
   if(ED.text){const fs=Math.round(c.width*.065);x.font=`bold ${fs}px sans-serif`;x.textAlign='center';x.lineWidth=fs*.18;x.strokeStyle='rgba(0,0,0,.7)';x.fillStyle='#fff';const y=ED.textPos==='top'?fs*1.6:ED.textPos==='middle'?c.height/2:c.height-fs*1.4;x.strokeText(ED.text,c.width/2,y);x.fillText(ED.text,c.width/2,y)}
-  const fsm=Math.round(c.width*.03);x.font=`${fsm}px sans-serif`;x.textAlign='right';x.fillStyle='rgba(255,215,160,.6)';x.fillText('Shizuka · AURA',c.width-fsm,c.height-fsm);if(trk&&trk.requestFrame)trk.requestFrame()}catch(_){}};
+  const fsm=Math.round(c.width*.03);x.font=`${fsm}px sans-serif`;x.textAlign='right';x.fillStyle='rgba(255,215,160,.6)';x.fillText('Shizuka 静香',c.width-fsm,c.height-fsm);if(trk&&trk.requestFrame)trk.requestFrame()}catch(_){}};
  // rAF + setInterval dono: phone pe koi ek ruk jaye to bhi frame bante rahein
  const raf=()=>{if(!drawing)return;draw();requestAnimationFrame(raf)};const iv=x?setInterval(draw,33):0;
  await new Promise(r=>{v.onseeked=r;v.currentTime=ED.clips[0].s;setTimeout(r,2000)});if(x){draw();raf()}

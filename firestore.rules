@@ -1,0 +1,70 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function me() { return request.auth.uid; }
+    function okProfile(d) {
+      return d.age is int && d.age >= 18 && d.age <= 99
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 30
+        && d.adult == true
+        && (!('bio' in d) || (d.bio is string && d.bio.size() <= 400))
+        && (!('photo' in d) || (d.photo is string && d.photo.size() <= 90000));
+    }
+    // Profile: sab logged-in 18+ users dekh sakte hain, sirf apna likh sakte ho
+    match /users/{uid} {
+      allow read: if signedIn();
+      allow create, update: if signedIn() && me() == uid && okProfile(request.resource.data);
+      allow delete: if signedIn() && me() == uid;
+    }
+    // Like: id = from_to
+    match /likes/{id} {
+      allow read: if signedIn() && (resource.data.from == me() || resource.data.to == me());
+      allow create: if signedIn() && request.resource.data.from == me() && id == me() + '_' + request.resource.data.to;
+      allow delete: if signedIn() && resource.data.from == me();
+    }
+    // Match: id = chhota uid + '_' + bada uid; tabhi banega jab dono ne like kiya ho
+    match /matches/{mid} {
+      function inM() { return signedIn() && me() in resource.data.users; }
+      allow read: if inM();
+      allow create: if signedIn() && me() in request.resource.data.users
+        && request.resource.data.users.size() == 2
+        && mid == request.resource.data.users[0] + '_' + request.resource.data.users[1]
+        && exists(/databases/$(database)/documents/likes/$(request.resource.data.users[0] + '_' + request.resource.data.users[1]))
+        && exists(/databases/$(database)/documents/likes/$(request.resource.data.users[1] + '_' + request.resource.data.users[0]));
+      // sirf share (apni haan/naa) aur blocked badal sakte ho; block ke baad unblock nahi
+      allow update: if inM()
+        && request.resource.data.users == resource.data.users
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['share', 'blocked', 'last'])
+        && (resource.data.get('blocked', false) == false || request.resource.data.blocked == true)
+        && request.resource.data.get('share', {}).diff(resource.data.get('share', {})).affectedKeys().hasOnly([me()]);
+      function M() { return get(/databases/$(database)/documents/matches/$(mid)).data; }
+      match /msgs/{msg} {
+        allow read: if signedIn() && me() in M().users;
+        allow create: if signedIn() && me() in M().users && M().get('blocked', false) == false
+          && request.resource.data.from == me() && request.resource.data.text is string
+          && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 1000;
+      }
+      // Number: sirf tab dikhega jab DONO ne haan kaha ho
+      match /contacts/{uid} {
+        allow create, update: if signedIn() && me() == uid && me() in M().users
+          && request.resource.data.phone is string && request.resource.data.phone.size() <= 20;
+        allow read: if signedIn() && me() in M().users && M().get('blocked', false) == false
+          && M().get('share', {}).get(M().users[0], false) == true
+          && M().get('share', {}).get(M().users[1], false) == true;
+        allow delete: if signedIn() && me() == uid;
+      }
+    }
+    // Block: id = blocker_blocked
+    match /blocks/{id} {
+      allow read: if signedIn() && (resource.data.by == me() || resource.data.who == me());
+      allow create: if signedIn() && request.resource.data.by == me() && id == me() + '_' + request.resource.data.who;
+      allow delete: if false;
+    }
+    // Report: koi bhi report kar sakta hai, padh sirf owner (Firebase console) sakta hai
+    match /reports/{id} {
+      allow create: if signedIn() && request.resource.data.by == me()
+        && request.resource.data.reason is string && request.resource.data.reason.size() <= 500;
+      allow read, update, delete: if false;
+    }
+  }
+}
