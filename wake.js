@@ -11,7 +11,7 @@ function wake(){if(callIsOn()||!hasProfile())return;stopWake();
   try{if(typeof showPage==='function')showPage('pCall')}catch(_){}
   const b=$('hexBtn');if(b)b.click()}
 function startWake(){
-  if(!SR||isIOS||busy||callIsOn()||!hasProfile()||document.hidden)return;
+  if(!SR||isIOS||localStorage.getItem('aura2_wakeOff')==='1'||busy||callIsOn()||!hasProfile()||document.hidden)return;
   if(Date.now()-lastStart<1500){setTimeout(startWake,1600);return}
   lastStart=Date.now();
   try{rec=new SR();rec.lang='hi-IN';rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=3;
