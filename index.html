@@ -621,6 +621,21 @@ nav button.on::after{background:var(--red)!important;box-shadow:0 0 10px var(--r
 .rkNums{display:flex;gap:6px;margin-top:10px}.rkNums a{flex:1;text-align:center;padding:10px 2px;border-radius:12px;background:rgba(255,255,255,.07);color:#fff;text-decoration:none;font-size:13px;font-weight:700}
 .rkTip{font-size:13px;color:#ffc9cf;margin:12px 0 0;line-height:1.5}.rkLink{display:block;margin-top:8px;color:#ffb547;text-align:center}
 .rkC{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;margin:6px 0;border-radius:12px;background:rgba(255,255,255,.06)}.rkC button{color:#ff8a9a;font-size:16px}
+
+/* v9.5 · Saans leta orb (avatar ki jagah, Setting > Roop) */
+.sorb{position:absolute;inset:14%;border-radius:50%;z-index:2;pointer-events:none;display:none}
+body.orbLook .sorb{display:block}
+body.orbLook #av3d{display:none!important}
+.sorb i{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(255,45,85,.75);opacity:.5;animation:sring 6s ease-out infinite}
+.sorb i:nth-child(2){animation-delay:2s;border-color:rgba(255,181,71,.7)}
+.sorb i:nth-child(3){animation-delay:4s}
+.sorb em{position:absolute;inset:18%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd0da 0,#ff2d55 40%,#5a0018 100%);box-shadow:0 0 40px rgba(255,45,85,.65);animation:sbreathe 5s ease-in-out infinite}
+.sorb[data-s=listen] i{animation-duration:1.8s}.sorb[data-s=speak] i{animation-duration:1.2s}
+.sorb[data-s=think] em{animation-duration:1.1s}.sorb[data-s=speak] em{animation-duration:.9s}
+.sorb[data-s=sleep] em{opacity:.55;animation-duration:8s}.sorb[data-s=sleep] i{animation-duration:10s}
+@keyframes sring{0%{transform:scale(.8);opacity:.6}100%{transform:scale(1.5);opacity:0}}
+@keyframes sbreathe{0%,100%{transform:scale(.94)}50%{transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.sorb i,.sorb em{animation:none}}
 </style>
 </head>
 <body>
@@ -669,6 +684,7 @@ nav button.on::after{background:var(--red)!important;box-shadow:0 0 10px var(--r
         <div class="holo"><div class="hring r1"></div><div class="hring r2"></div><div class="hring r3"></div><div class="horbit"><i></i></div><div class="holoIn">
           <video id="eyeV" muted playsinline autoplay></video><video id="eyeV2" muted playsinline autoplay></video>
           <div id="emoChip">✨ SHAANT</div>
+          <div class="sorb" id="sorb" data-s="sleep"><i></i><i></i><i></i><em></em></div>
           <div class="holoSt" id="holoSt"><b></b>Shizuka sun rahi hai</div>
           <div id="timerPill" class="glass hidden"></div>
         </div>
@@ -734,6 +750,7 @@ nav button.on::after{background:var(--red)!important;box-shadow:0 0 10px var(--r
         <p class="hint" id="pwaHint">Install ke baad Shizuka alag app ki tarah khulegi.</p></div>
       <div class="card glass" id="setCard"><h3>Setting</h3>
         <span class="lbl" style="margin-top:0">Awaaz</span><div style="display:flex;gap:8px;align-items:center"><select class="sel" id="dVoice" style="flex:1"></select><button class="btn" id="dVoiceTry" type="button" style="flex:0 0 auto">▶ Suno</button></div>
+        <span class="lbl">Roop (call screen)</span><select class="sel" id="dLook2"><option value="3d">3D Shizuka</option><option value="orb">Saans leta orb</option></select>
         <span class="lbl">Personality</span><select class="sel" id="dPers"></select>
         <span class="lbl">Bhasha (language)</span><select class="sel" id="dLang"></select>
           <label class="check" style="margin-top:12px;display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" id="dCam"> Call mein camera apne aap on (aage + peeche)</label>
@@ -786,7 +803,7 @@ nav button.on::after{background:var(--red)!important;box-shadow:0 0 10px var(--r
 <div id="doctor"><div class="dBox"><div class="dHead">◎ SYSTEM SCAN <span id="dVer"></span></div><div id="dList"></div><div id="dSum"></div><button id="dClose">THEEK HAI</button></div></div>
 <script>
 'use strict';
-const APP_VER='9.4';
+const APP_VER='9.5';
 const API='https://generativelanguage.googleapis.com/v1beta/';
 function dayKey(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 /* =============== STORAGE =============== */
@@ -1277,7 +1294,7 @@ function renderUs(){
 function renderMe(){$('dKey2').value=P.key2||'';$('quotaNote').textContent=quotaOut(P.useKey2?'k2':'k1')?'Aaj ka Live quota khatam hua tha'+(P.useKey2?' (backup key chal rahi hai)':'')+'. Reset dopahar ~1:30 baje (India time).':(P.useKey2?'Abhi backup key chal rahi hai.':'');
   const ml=$('memList');ml.innerHTML=MEM.length?'':'<div class="hint" style="margin:0 0 8px">Abhi kuch yaad nahi. Baatein karo, khud yaad rakhegi.</div>';
   MEM.slice().reverse().forEach((m,i)=>{const d=document.createElement('div');d.className='mem';d.innerHTML='<span></span><button>🗑</button>';d.firstChild.textContent=m.t;d.lastChild.onclick=()=>{MEM.splice(MEM.length-1-i,1);LS.set('mem',MEM);renderMe()};ml.appendChild(d)});
-  $('dVoice').innerHTML=VOICES.map(v=>`<option value="${v[0]}">${v[1]==='male'?'♂':'♀'} ${v[0]} · ${v[2]}</option>`).join('');$('dVoice').value=P.voice||'Leda';
+  $('dVoice').innerHTML=VOICES.map(v=>`<option value="${v[0]}">${v[1]==='male'?'♂':'♀'} ${v[0]} · ${v[2]}</option>`).join('');$('dVoice').value=P.voice||'Leda';$('dLook2').value=P.look2==='orb'?'orb':'3d';
   $('dPers').innerHTML=Object.keys(PERS).map(k=>`<option value="${k}">${PERS[k][0]}</option>`).join('');$('dPers').value=P.pers;
   $('dMode').value=P.mode||'live';$('profTxt').value=PROFILE;
 }
@@ -1321,6 +1338,8 @@ $('chatBtn').onclick=()=>{showPage('pChat');setTimeout(()=>$('inp').focus(),200)
 $('bSpk').onclick=()=>{speakerOn=!speakerOn;LS.set('spk',speakerOn);$('bSpk').textContent=speakerOn?'🔊':'🔈';if(outGain)outGain.gain.value=speakerOn?1:0;toast(speakerOn?'Awaaz on':'Awaaz off (sirf text)')};
 $('sendBtn').onclick=()=>sendText($('inp').value);$('inp').onkeydown=e=>{if(e.key==='Enter')sendText($('inp').value)};
 $('memAddB').onclick=()=>{const v=$('memAdd').value.trim();if(v){MEM.push({t:v,d:Date.now()});LS.set('mem',MEM);$('memAdd').value='';renderMe();toast('Yaad rakh liya 💾')}};
+function applyLook(){document.body.classList.toggle('orbLook',!!(P&&P.look2==='orb'))}
+$('dLook2').onchange=()=>{P.look2=$('dLook2').value;LS.set('profile',P);applyLook();toast(P.look2==='orb'?'Orb on':'3D Shizuka on')};
 let voiceTryBusy=false;
 $('dVoiceTry').onclick=async()=>{const v=$('dVoice').value;if(voiceTryBusy)return;if(!KEY()){toast('Pehle Settings mein Gemini key daalo');return}
   if(callOn){toast('Call band karke awaaz suno');return}
@@ -1346,10 +1365,12 @@ function hexSync(){const b=$('hexBtn');if(!b)return;const on=!!callOn;b.classLis
 $('hexBtn').onclick=e=>{e.stopPropagation();if(callOn){userStopped=true;endCall();$('hexBtn').dataset.t='START'}else{userStopped=false;try{ensureOut();outCtx.resume()}catch(_){}startCall()}setTimeout(hexSync,50)};
 function hudTick(t){
   if(P&&!document.hidden){const sp=callOn&&aiSpeaking(),nm=P.ai;const st=!callOn?(document.body.classList.contains('wakeOn')?'bolo "'+nm+'" · jaag jaungi':(userStopped?nm+' ruki hui hai':nm+' so rahi hai')):muted?'mic band':(!liveReady&&!classicOn)?'jod rahi hoon...':sp?nm+' bol rahi hai':classicBusy?nm+' soch rahi hai':nm+' sun rahi hai';
+    {const o=$('sorb');const os=!callOn?'sleep':muted?'sleep':(!liveReady&&!classicOn)||classicBusy?'think':sp?'speak':'listen';if(o&&o.dataset.s!==os)o.dataset.s=os}
     const el=$('holoSt');if(el.dataset.s!==st){el.dataset.s=st;el.innerHTML='<b></b>';el.append(st)}el.firstChild.style.background=callOn?'#5ef2c8':'#f3c97a';
     if(isDesk()&&(t|0)%30<17){$('lBond').textContent=Math.round(E.bond);$('lStreak').textContent=STATS.streak+'🔥';$('lTalks').textContent=STATS.talks;$('lMood').textContent=(EMO[emoState().emo]||{}).hi||emoState().emo}
     if((t|0)%60<17)hexSync()}
   requestAnimationFrame(hudTick)}
+try{applyLook()}catch(_){}
 requestAnimationFrame(hudTick);
 function renderLTasks(){const l=$('lTasks');if(!l)return;const p=TASKS.filter(x=>!x.done).slice(0,6);l.innerHTML=p.length?'':'<span class="mono" style="color:var(--dim)">koi pending kaam nahi</span>';p.forEach(x=>{const d=document.createElement('div');d.textContent='▸ '+x.t;l.appendChild(d)})}
 
