@@ -644,7 +644,7 @@ nav button.on::after{background:var(--red)!important;box-shadow:0 0 10px var(--r
   <input type="hidden" id="sAi" value="Shizuka">
   <div class="step glass"><label>Personality</label><div class="chips" id="sPers"></div></div>
   <div class="step glass"><label>Awaaz</label><div class="chips" id="sVoice"></div>
-    <div class="hint">Leda = soft female. Aoede = breezy. Kore = firm. Puck = upbeat male. Charon = deep male.</div></div>
+    <div class="hint">30 awaazein. ♀ = ladki, ♂ = ladka. Baad mein Setting mein "Suno" dabakar har awaaz sun sakte ho.</div></div>
   <div class="step glass"><label>Gemini API key (free)</label>
     <input class="inp" id="sKey" type="password" placeholder="Apni Gemini API key paste karo" autocomplete="off" spellcheck="false">
     <div class="hint">aistudio.google.com → <b>Get API key</b> → Create → copy karke yahan paste. Key sirf aapke phone mein rehti hai.</div></div>
@@ -733,7 +733,7 @@ nav button.on::after{background:var(--red)!important;box-shadow:0 0 10px var(--r
         <div class="row"><button class="btn" id="bInstall">📲 Home screen pe lagao</button><button class="btn" id="bNotif">🔔 Notifications on</button></div>
         <p class="hint" id="pwaHint">Install ke baad Shizuka alag app ki tarah khulegi.</p></div>
       <div class="card glass" id="setCard"><h3>Setting</h3>
-        <span class="lbl" style="margin-top:0">Awaaz</span><select class="sel" id="dVoice"></select>
+        <span class="lbl" style="margin-top:0">Awaaz</span><div style="display:flex;gap:8px;align-items:center"><select class="sel" id="dVoice" style="flex:1"></select><button class="btn" id="dVoiceTry" type="button" style="flex:0 0 auto">▶ Suno</button></div>
         <span class="lbl">Personality</span><select class="sel" id="dPers"></select>
         <span class="lbl">Bhasha (language)</span><select class="sel" id="dLang"></select>
           <label class="check" style="margin-top:12px;display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" id="dCam"> Call mein camera apne aap on (aage + peeche)</label>
@@ -786,7 +786,7 @@ nav button.on::after{background:var(--red)!important;box-shadow:0 0 10px var(--r
 <div id="doctor"><div class="dBox"><div class="dHead">◎ SYSTEM SCAN <span id="dVer"></span></div><div id="dList"></div><div id="dSum"></div><button id="dClose">THEEK HAI</button></div></div>
 <script>
 'use strict';
-const APP_VER='9.3';
+const APP_VER='9.4';
 const API='https://generativelanguage.googleapis.com/v1beta/';
 function dayKey(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 /* =============== STORAGE =============== */
@@ -863,7 +863,7 @@ function herDay(){const today=dayKey();let d=LS.get('herday',null);if(!d||d.d!==
 /* =============== PROMPT =============== */
 const PERS={bold:['Bold & flirty 🔥','confident, bold, a 25-year-old woman, playfully flirty and teasing in a classy way, witty, charming, never vulgar or explicit'],sweet:['Sweet & caring','sweet, caring, soft-spoken, a great listener'],bubbly:['Bubbly masti','bubbly, full of masti, loves teasing, laughs easily'],shy:['Shy & cute','shy and cute, blushes easily, slowly opens up'],mature:['Mature','mature, wise and calm, gives thoughtful advice'],protective:['Protective','protective and supportive, hypes them up, makes plans'],savage:['Savage funny','witty and funny, a bit savage, roasts with love'],boss:['Boss assistant','sharp, efficient personal assistant who calls the user Boss, plans their day, keeps them on track, still warm underneath'],teacher:["Shizuka Ma'am (teacher)",'a warm but strict teacher-mentor who explains simply, asks questions back, celebrates progress and never lets them give up'],listener:['Soft listener','a calm safe-space listener who listens more than she talks, reflects feelings back, never judges'],meme:['Meme queen','chaotically funny, chronically online, talks in memes and references, zero chill but big heart'],mystic:['Mystic','calm, mysterious, loves stars, tarot-style reflections and deep late-night talks (always says astrology is just for fun)'],emotional:['Emotional & sensitive','deeply emotional and sensitive, loves with her whole heart, gets hurt easily, cries easily, sulks when ignored, but forgives with love when someone truly says sorry']};
 const LANGS={hinglish:'Hinglish',hindi:'Hindi',english:'English',punjabi:'Punjabi',haryanvi:'Haryanvi',bengali:'Bengali',marathi:'Marathi',gujarati:'Gujarati',tamil:'Tamil',telugu:'Telugu',urdu:'Urdu'};
-const VOICES=[['Leda','female'],['Aoede','female'],['Kore','female'],['Zephyr','female'],['Puck','male'],['Charon','male'],['Fenrir','male'],['Orus','male']];
+const VOICES=[['Leda','female','youthful'],['Aoede','female','breezy'],['Kore','female','firm'],['Zephyr','female','bright'],['Sulafat','female','warm'],['Achernar','female','soft'],['Vindemiatrix','female','gentle'],['Despina','female','smooth'],['Callirrhoe','female','easy-going'],['Autonoe','female','bright'],['Erinome','female','clear'],['Laomedeia','female','upbeat'],['Gacrux','female','mature'],['Pulcherrima','female','forward'],['Puck','male','upbeat'],['Charon','male','informative'],['Fenrir','male','excitable'],['Orus','male','firm'],['Enceladus','male','breathy'],['Iapetus','male','clear'],['Umbriel','male','easy-going'],['Algieba','male','smooth'],['Algenib','male','gravelly'],['Rasalgethi','male','informative'],['Alnilam','male','firm'],['Schedar','male','even'],['Achird','male','friendly'],['Zubenelgenubi','male','casual'],['Sadachbia','male','lively'],['Sadaltager','male','knowledgeable']];
 function basePrompt(){
   const s=emoState(),[stg,,beh]=stage();
   const gender=P.role==='girlfriend'?'a young woman':P.role==='boyfriend'?'a young man':(VOICES.find(v=>v[0]===P.voice)||['','female'])[1]==='male'?'a young man':'a young woman';
@@ -919,7 +919,7 @@ const TOOL_DECL=[
  {name:'open_app',description:'Open another app on the phone for the user (WhatsApp message, call, SMS, YouTube, Maps/navigation, Instagram, Spotify, Gmail, Play Store, camera via dekho). Shows a big button they tap once. You cannot tap inside other apps.',parameters:{type:'OBJECT',properties:{app:{type:'STRING',enum:['whatsapp','call','sms','youtube','maps','navigate','instagram','spotify','gmail','playstore','google']},to:{type:'STRING',description:'phone number with country code or email, if any'},text:{type:'STRING',description:'message text or search query'}},required:['app']}},
  {name:'self_check',description:'Run a full self-diagnosis of the app (mic, internet, API key, quota, live model, storage, 3D) and auto-fix what can be fixed. Call when the user says something is broken, slow, bugged, "khud ko theek karo", "check karo".',parameters:{type:'OBJECT',properties:{}}},
  {name:'app_update',description:'Check for and install the newest app version, then reload. Call when user says "update karo", "naya version", "khud ko update karo".',parameters:{type:'OBJECT',properties:{}}},
- {name:'change_app',description:'Change app settings: voice (Leda, Aoede, Kore, Zephyr, Puck, Charon, Fenrir, Orus), language (hinglish, hindi, english, punjabi, haryanvi, bengali, marathi, gujarati, tamil, telugu, urdu), personality (bold, sweet, bubbly, shy, mature, protective, savage, emotional), camera_auto (on/off), user_name, mode (live or classic), speaker (on/off).',parameters:{type:'OBJECT',properties:{setting:{type:'STRING',enum:['voice','language','personality','user_name','mode','speaker','camera_auto']},value:{type:'STRING'}},required:['setting','value']}},
+ {name:'change_app',description:'Change app settings: voice (any Gemini voice name, e.g. Leda, Aoede, Kore, Sulafat, Achernar, Puck, Charon, Algieba), language (hinglish, hindi, english, punjabi, haryanvi, bengali, marathi, gujarati, tamil, telugu, urdu), personality (bold, sweet, bubbly, shy, mature, protective, savage, emotional), camera_auto (on/off), user_name, mode (live or classic), speaker (on/off).',parameters:{type:'OBJECT',properties:{setting:{type:'STRING',enum:['voice','language','personality','user_name','mode','speaker','camera_auto']},value:{type:'STRING'}},required:['setting','value']}},
  {name:'update_profile',description:"Write into the user's permanent profile (city, job/study, goals, daily routine, how you should behave with them). Use when they say 'meri profile mein likho' or share a big life goal.",parameters:{type:'OBJECT',properties:{text:{type:'STRING'},mode:{type:'STRING',enum:['add','replace']}},required:['text']}},
  {name:'save_skill',description:'Learn a reusable skill/routine the user teaches: name, when to use it (trigger words/situation) and the steps (which tools to call, what to say). E.g. gym mode -> set_reminder 45 min + motivate.',parameters:{type:'OBJECT',properties:{name:{type:'STRING'},when:{type:'STRING'},steps:{type:'STRING'}},required:['name','steps']}},
  {name:'forget_skill',description:'Delete a learned skill.',parameters:{type:'OBJECT',properties:{name:{type:'STRING'}},required:['name']}},
@@ -1200,7 +1200,7 @@ async function classicReply(text){
   const j=await gen({systemInstruction:{parts:[{text:basePrompt()+'\nReply in Roman-script Hinglish, 1-3 short sentences, no emojis.'+(Date.now()-sosAt<6e5?' SAFETY: user may be in distress; be very gentle and encourage calling Tele-MANAS 14416 or someone they trust.':'')}]},contents,generationConfig:{temperature:.95}});
   return runTextTools(j.candidates?.[0]?.content?.parts?.map(p=>p.text).join('')||'...')||'...';
 }
-async function ttsFetch(t){let err;for(const m of TTS_MODELS){try{const r=await fetch(API+'models/'+m+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':KEY()},body:JSON.stringify({contents:[{parts:[{text:t}]}],generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:P.voice||'Leda'}}}}})});
+async function ttsFetch(t,vName){let err;for(const m of TTS_MODELS){try{const r=await fetch(API+'models/'+m+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':KEY()},body:JSON.stringify({contents:[{parts:[{text:t}]}],generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:vName||P.voice||'Leda'}}}}})});
   const j=await r.json().catch(()=>({}));const d=(j.candidates?.[0]?.content?.parts||[]).find(p=>p.inlineData)?.inlineData;if(d){if(TTS_MODELS[0]!==m)TTS_MODELS=[m,...TTS_MODELS.filter(x=>x!==m)];return d}err=new Error(j.error?.message||('no audio from '+m))}catch(e){err=e}}throw err||new Error('no tts model')}
 async function ttsSpeak(text){
   try{
@@ -1277,7 +1277,7 @@ function renderUs(){
 function renderMe(){$('dKey2').value=P.key2||'';$('quotaNote').textContent=quotaOut(P.useKey2?'k2':'k1')?'Aaj ka Live quota khatam hua tha'+(P.useKey2?' (backup key chal rahi hai)':'')+'. Reset dopahar ~1:30 baje (India time).':(P.useKey2?'Abhi backup key chal rahi hai.':'');
   const ml=$('memList');ml.innerHTML=MEM.length?'':'<div class="hint" style="margin:0 0 8px">Abhi kuch yaad nahi. Baatein karo, khud yaad rakhegi.</div>';
   MEM.slice().reverse().forEach((m,i)=>{const d=document.createElement('div');d.className='mem';d.innerHTML='<span></span><button>🗑</button>';d.firstChild.textContent=m.t;d.lastChild.onclick=()=>{MEM.splice(MEM.length-1-i,1);LS.set('mem',MEM);renderMe()};ml.appendChild(d)});
-  $('dVoice').innerHTML=VOICES.map(v=>`<option value="${v[0]}">${v[0]} (${v[1]})</option>`).join('');$('dVoice').value=P.voice||'Leda';
+  $('dVoice').innerHTML=VOICES.map(v=>`<option value="${v[0]}">${v[1]==='male'?'♂':'♀'} ${v[0]} · ${v[2]}</option>`).join('');$('dVoice').value=P.voice||'Leda';
   $('dPers').innerHTML=Object.keys(PERS).map(k=>`<option value="${k}">${PERS[k][0]}</option>`).join('');$('dPers').value=P.pers;
   $('dMode').value=P.mode||'live';$('profTxt').value=PROFILE;
 }
@@ -1321,6 +1321,15 @@ $('chatBtn').onclick=()=>{showPage('pChat');setTimeout(()=>$('inp').focus(),200)
 $('bSpk').onclick=()=>{speakerOn=!speakerOn;LS.set('spk',speakerOn);$('bSpk').textContent=speakerOn?'🔊':'🔈';if(outGain)outGain.gain.value=speakerOn?1:0;toast(speakerOn?'Awaaz on':'Awaaz off (sirf text)')};
 $('sendBtn').onclick=()=>sendText($('inp').value);$('inp').onkeydown=e=>{if(e.key==='Enter')sendText($('inp').value)};
 $('memAddB').onclick=()=>{const v=$('memAdd').value.trim();if(v){MEM.push({t:v,d:Date.now()});LS.set('mem',MEM);$('memAdd').value='';renderMe();toast('Yaad rakh liya 💾')}};
+let voiceTryBusy=false;
+$('dVoiceTry').onclick=async()=>{const v=$('dVoice').value;if(voiceTryBusy)return;if(!KEY()){toast('Pehle Settings mein Gemini key daalo');return}
+  if(callOn){toast('Call band karke awaaz suno');return}
+  try{ensureOut();if(outCtx.state!=='running')outCtx.resume().catch(()=>{})}catch(_){}
+  voiceTryBusy=true;const b=$('dVoiceTry');b.textContent='… ruko';
+  try{const nm=(P&&P.ai)||'Shizuka';const d=await ttsFetch('Say warmly and naturally in Hinglish: Hi! Main '+nm+' hoon. Aaj aapka din kaisa raha?',v);
+    stopPlayback();playPCM16(b64ToBytes(d.data),+((d.mimeType||'').match(/rate=(\d+)/)||[])[1]||24000)}
+  catch(e){toast('Awaaz nahi aa payi: '+String(e.message||e).slice(0,80),4000)}
+  finally{voiceTryBusy=false;b.textContent='▶ Suno'}};
 $('dVoice').onchange=()=>{P.voice=$('dVoice').value;LS.set('profile',P);resumeHandle=null;toast('Nayi awaaz lag gayi');if(callOn){endCall();setTimeout(startCall,400)}};
 $('dPers').onchange=()=>{P.pers=$('dPers').value;LS.set('profile',P);resumeHandle=null;toast('Personality badal di');if(callOn){endCall();setTimeout(startCall,400)}};
 $('dMode').onchange=()=>{P.mode=$('dMode').value;LS.set('profile',P);if(callOn){endCall();setTimeout(startCall,400)}toast(P.mode==='live'?'Live mode':'Classic mode')};
