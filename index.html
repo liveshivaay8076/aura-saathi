@@ -564,6 +564,40 @@ nav button.on::after{background:var(--red)!important;box-shadow:0 0 10px var(--r
 }
 
 @media (min-width:980px){#toast{top:110px!important;opacity:0;transition:transform .45s,opacity .3s!important}#toast.show{opacity:1}}
+
+/* v9.2 Milan 2040 (LIK look) */
+#milanRoot .mlCard{border:1px solid rgba(var(--rgb),.55);box-shadow:0 0 0 1px rgba(var(--rgb),.15) inset,0 0 34px -6px rgba(var(--rgb),.55),0 30px 70px -30px #000}
+#milanRoot .mlTabs button.on{background:linear-gradient(135deg,rgba(var(--rgb),.35),rgba(var(--rgb),.1));box-shadow:inset 0 0 0 1px rgba(var(--rgb),.6);font-family:Orbitron,var(--disp);letter-spacing:.5px}
+.mlBar{display:flex;justify-content:flex-end;margin:-4px 0 8px}.btn.sm2{padding:6px 12px;font-size:12px;border-radius:999px}
+.mlPromise{font-style:normal;font-size:.8em}
+.mlAI{display:flex;gap:8px;margin-top:12px}.mlAI .btn{flex:1;font-size:13px;padding:10px 6px;border:1px solid rgba(var(--rgb),.5);background:rgba(var(--rgb),.1)}
+.mlPicks{margin:0 0 10px;padding:10px 12px;border-radius:16px;border:1px solid rgba(var(--rgb),.35);background:rgba(10,4,6,.6)}
+.mlPicks>span{font:700 11px Orbitron,var(--disp);letter-spacing:1.5px;color:#ffb3b3;text-transform:uppercase}
+.mlPicks>div{display:flex;gap:10px;margin-top:8px;overflow-x:auto}
+.mlPick{position:relative;flex:0 0 auto;width:54px;height:54px;border-radius:50%;padding:0;border:2px solid rgba(var(--rgb),.8);box-shadow:0 0 14px rgba(var(--rgb),.5);overflow:visible;background:none}
+.mlPick img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.mlPick i{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);font:700 9px Orbitron,sans-serif;font-style:normal;padding:1px 5px;border-radius:8px;background:rgb(var(--rgb));color:#fff}
+.mlMeter{margin:4px 0 12px}.mlMeter>div{height:6px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}.mlMeter i{display:block;height:100%;background:linear-gradient(90deg,rgba(var(--rgb),.6),rgb(var(--rgb)));box-shadow:0 0 10px rgb(var(--rgb))}
+.mlMeter span{display:block;margin-top:6px;font-size:12px;color:var(--dim)}
+.mini{margin-left:8px;padding:3px 9px;font-size:11px;border-radius:999px;border:1px solid rgba(var(--rgb),.6);background:rgba(var(--rgb),.14);color:#fff;vertical-align:middle}
+.mlPromiseBox{margin-top:14px;padding:12px;border-radius:14px;border:1px dashed rgba(var(--rgb),.6);background:rgba(var(--rgb),.07);font-size:13px;line-height:1.5}
+.mlTools{display:flex;gap:6px;overflow-x:auto;padding:8px 2px 2px;scrollbar-width:none}.mlTools::-webkit-scrollbar{display:none}
+.mlTools button{flex:0 0 auto;padding:7px 11px;border-radius:999px;font-size:12px;border:1px solid rgba(var(--rgb),.45);background:rgba(var(--rgb),.1);color:#fff;white-space:nowrap}
+.mlSugs{display:flex;flex-direction:column;gap:6px;padding:6px 2px}.mlSugB,.mlOpt{text-align:left;padding:10px 12px;border-radius:12px;border:1px solid rgba(var(--rgb),.4);background:rgba(var(--rgb),.08);color:#fff;font-size:13px;line-height:1.4;width:100%;margin:4px 0}
+.mlSugB:hover,.mlOpt:hover{background:rgba(var(--rgb),.2)}
+.mlBusy{display:flex;align-items:center;gap:10px;padding:14px 4px;color:var(--dim);font-size:13px}.mlBusy .mlSak{font-size:22px}
+#mlSheet{position:fixed;inset:0;z-index:120;display:none}#mlSheet.on{display:block}
+.mlSheetBg{position:absolute;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(4px)}
+.mlSheetIn{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(520px,100%);max-height:86vh;overflow:auto;margin:0!important;border-radius:22px 22px 0 0!important;padding:22px 18px calc(18px + env(safe-area-inset-bottom))!important;border:1px solid rgba(var(--rgb),.5)!important;box-shadow:0 -10px 50px -10px rgba(var(--rgb),.5)!important;animation:mlUp .28s ease}
+@media (min-width:700px){.mlSheetIn{bottom:auto;top:50%;transform:translate(-50%,-50%);border-radius:22px!important;animation:none}}
+@keyframes mlUp{from{transform:translate(-50%,40px);opacity:0}}
+.mlX{position:absolute;top:10px;right:12px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.08);color:#fff;font-size:14px}
+.mlNN{display:flex;align-items:center;justify-content:space-between;margin:8px 0 12px;padding:14px 18px;border-radius:16px;font-family:Orbitron,var(--disp)}
+.mlNN.nice{background:linear-gradient(135deg,rgba(60,220,140,.22),rgba(60,220,140,.05));border:1px solid rgba(60,220,140,.6);box-shadow:0 0 24px -4px rgba(60,220,140,.5)}
+.mlNN.noise{background:linear-gradient(135deg,rgba(var(--rgb),.3),rgba(var(--rgb),.06));border:1px solid rgba(var(--rgb),.7);box-shadow:0 0 24px -4px rgba(var(--rgb),.6)}
+.mlNNv{font-size:24px;font-weight:900;letter-spacing:4px}.mlNNs{font-size:30px;font-weight:800}
+.mlTip{padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.05);font-size:13px}
+.mlIdea{padding:10px 12px;margin:6px 0;border-radius:12px;border-left:3px solid rgb(var(--rgb));background:rgba(var(--rgb),.07)}.mlIdea b{display:block}.mlIdea span{font-size:12px;color:var(--dim)}
 </style>
 </head>
 <body>
@@ -729,7 +763,7 @@ nav button.on::after{background:var(--red)!important;box-shadow:0 0 10px var(--r
 <div id="doctor"><div class="dBox"><div class="dHead">◎ SYSTEM SCAN <span id="dVer"></span></div><div id="dList"></div><div id="dSum"></div><button id="dClose">THEEK HAI</button></div></div>
 <script>
 'use strict';
-const APP_VER='9.1';
+const APP_VER='9.2';
 const API='https://generativelanguage.googleapis.com/v1beta/';
 function dayKey(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 /* =============== STORAGE =============== */
@@ -1252,7 +1286,7 @@ $('bNotif').onclick=async()=>{if(!('Notification' in window))return toast('Is br
 let instEvt=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;$('pwaHint').textContent='Ready: ek tap mein install ho jayegi.'});
 $('bInstall').onclick=async()=>{if(instEvt){instEvt.prompt();const c=await instEvt.userChoice;instEvt=null;toast(c.outcome==='accepted'?'Install ho gayi 🎉':'Theek hai, baad mein')}else toast('Chrome menu (⋮) → "Add to Home screen" dabao',4500)};
 // Netlify ka injected HUD/badge (/.netlify/scripts/hud) nav ke upar aata hai: app ke bahar ka koi bhi naya fixed element chhupa do
-(()=>{const OK=new Set(['bg','grain','toast','testOut','setup','app','sosCard','doctor','ludo','vstudio','vsCanvas']);const hide=el=>{if(el.nodeType!==1||OK.has(el.id)||/^(SCRIPT|STYLE|LINK|NOSCRIPT)$/.test(el.tagName))return;el.style.setProperty('display','none','important')};
+(()=>{const OK=new Set(['bg','grain','toast','testOut','setup','app','sosCard','doctor','ludo','vstudio','vsCanvas','mlSheet']);const hide=el=>{if(el.nodeType!==1||OK.has(el.id)||/^(SCRIPT|STYLE|LINK|NOSCRIPT)$/.test(el.tagName))return;el.style.setProperty('display','none','important')};
   new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(hide))).observe(document.body,{childList:true});[...document.body.children].forEach(hide);
   new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1&&n.tagName!=='SCRIPT'&&n.tagName!=='STYLE'&&n.tagName!=='LINK'&&n.tagName!=='META'&&n.tagName!=='TITLE')n.style.setProperty('display','none','important')}))).observe(document.documentElement,{childList:true})})();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
