@@ -451,6 +451,20 @@ nav button.on::after{background:var(--red)!important;box-shadow:0 0 10px var(--r
  #pChat::before{font-family:var(--hud)!important;color:var(--red)!important}
  .lower{margin-top:96px!important}
 }
+
+/* v8.8 hologram core */
+.holoIn{background:transparent!important;box-shadow:none!important;overflow:visible!important}
+#av3d{position:absolute;left:-28%;top:-28%;width:156%!important;height:156%!important;mix-blend-mode:screen;pointer-events:none;z-index:1}
+#holoName{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(calc(1 + var(--amp,0)*.12));z-index:3;font-family:Orbitron,sans-serif;font-weight:800;letter-spacing:.32em;font-size:clamp(13px,2.4vw,26px);color:#ff5a2a;text-shadow:0 0 6px currentColor,0 0 18px currentColor,0 0 40px #ff2d55;pointer-events:none;padding-left:.32em;white-space:nowrap}
+#hexLbl{display:none!important}
+#permGate{position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at 50% 40%,#2a0510,#07020a 70%);display:flex;align-items:center;justify-content:center;padding:24px}
+#permGate .pgBox{max-width:380px;text-align:center;color:#ffe9ee;font-family:Rajdhani,sans-serif}
+#permGate .pgOrb{width:130px;height:130px;margin:0 auto 18px;border-radius:50%;background:radial-gradient(circle,#ffd27a 0,#ff5a2a 30%,#ff2d55 55%,transparent 70%);box-shadow:0 0 60px #ff2d55;animation:pgP 2s ease-in-out infinite}
+@keyframes pgP{50%{transform:scale(1.08);filter:brightness(1.3)}}
+#permGate h2{font-family:Orbitron,sans-serif;letter-spacing:.4em;margin:0 0 10px;color:#ff4d6d}
+#permGate p{font-size:18px;line-height:1.45;margin:0 0 22px}
+#permGate button{font-family:Orbitron,sans-serif;font-weight:700;letter-spacing:.12em;font-size:15px;color:#fff;background:linear-gradient(135deg,#ff2d55,#ff7a2a);border:0;border-radius:40px;padding:16px 30px;box-shadow:0 0 30px rgba(255,45,85,.7);cursor:pointer}
+#permGate small{display:block;margin-top:14px;opacity:.6;letter-spacing:.15em}
 </style>
 </head>
 <body>
@@ -616,7 +630,7 @@ nav button.on::after{background:var(--red)!important;box-shadow:0 0 10px var(--r
 <div id="doctor"><div class="dBox"><div class="dHead">◎ SYSTEM SCAN <span id="dVer"></span></div><div id="dList"></div><div id="dSum"></div><button id="dClose">THEEK HAI</button></div></div>
 <script>
 'use strict';
-const APP_VER='8.7';
+const APP_VER='8.8';
 const API='https://generativelanguage.googleapis.com/v1beta/';
 function dayKey(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 /* =============== STORAGE =============== */
@@ -755,6 +769,7 @@ const TOOL_DECL=[
  {name:'forget_skill',description:'Delete a learned skill.',parameters:{type:'OBJECT',properties:{name:{type:'STRING'}},required:['name']}},
  {name:'camera',description:'Your eyes. Camera is ON automatically during calls (front + back). action on = both cameras, front = only selfie camera, back = only back camera, flip, screen = share PC screen, off = stop (only when user asks). Every photo has a label saying which camera.',parameters:{type:'OBJECT',properties:{action:{type:'STRING',enum:['on','off','front','back','flip','screen']}},required:['action']}},
  {name:'video_edit',description:'Shizuka Video Studio: clip and edit a video from the user phone by voice. action: open (studio kholo), pick (gallery se video chunwao), record / stop_record (camera se record), find (AI dhunde best/funny/romantic part; query me batao kya chahiye), clip (sirf start-end rakho), add_clip (ek aur hissa jodo), cut (start-end hatao), speed (value 0.25-4), filter (value: none, warm, cool, bw, vintage, dreamy, romantic, bright), text (value = likhna, position top/middle/bottom), mute (value on/off), play (preview), undo, reset, export (final video banao aur phone mein save), status, close. Times seconds mein. YouTube/live stream se clip nahi ho sakta.',parameters:{type:'OBJECT',properties:{action:{type:'STRING',enum:['open','pick','record','stop_record','find','clip','add_clip','cut','speed','filter','text','mute','play','undo','reset','export','status','close']},start:{type:'NUMBER'},end:{type:'NUMBER'},value:{type:'STRING'},query:{type:'STRING'},position:{type:'STRING',enum:['top','middle','bottom']}},required:['action']}},
+ {name:'end_call',description:'End the voice call. Call this when the user says bye, good night, call band karo, call kaat do, chup ho jao, so jao, ruk jao, or otherwise asks to stop talking. First say a short sweet goodbye, then call this.',parameters:{type:'OBJECT',properties:{}}},
  {name:'go_tab',description:'Open a screen of the app for the user.',parameters:{type:'OBJECT',properties:{tab:{type:'STRING',enum:['call','chat','hum','yaadein','setting']}},required:['tab']}},
 ];
 async function runTool(name,a){
@@ -773,6 +788,7 @@ async function runTool(name,a){
     case 'save_skill':{const n=String(a.name||'').trim().slice(0,40);if(!n)return{error:'name chahiye'};SKILLS=SKILLS.filter(s=>s.n.toLowerCase()!==n.toLowerCase());SKILLS.push({n,w:String(a.when||n).slice(0,120),d:String(a.steps||'').slice(0,500),t:Date.now()});if(SKILLS.length>30)SKILLS.shift();LS.set('skills',SKILLS);renderSkills();toast('🧩 Nayi skill seekhi: '+n);return{ok:true,total:SKILLS.length}}
     case 'forget_skill':{const q=String(a.name||'').toLowerCase();const before=SKILLS.length;SKILLS=SKILLS.filter(s=>!s.n.toLowerCase().includes(q));LS.set('skills',SKILLS);renderSkills();return{ok:SKILLS.length<before,skills:SKILLS.map(s=>s.n)}}
     case 'camera':{const act=String(a.action||'on');if(act==='off'){eyeStop();CAM_AUTO=false;LS.set('autocam',false);try{$('dCam').checked=false}catch(_){}return{ok:true,note:'auto camera band; "camera kholo" bolne pe wapas'}}if(act==='flip')return eyeFlip();if(act==='front')return eyeStart({only:'user'});if(act==='back')return eyeStart({only:'environment'});CAM_AUTO=true;LS.set('autocam',true);return eyeStart({screen:act==='screen'})}
+    case 'end_call':{setTimeout(()=>{if(callOn){userStopped=true;endCall();try{$('hexBtn').dataset.t='START';hexSync()}catch(_){}}},2600);return{ok:true,note:'call 2-3 sec mein band hogi'}}
     case 'go_tab':{const m={call:'pCall',chat:'pChat',hum:'pUs',kaam:'pUs',reminders:'pUs',yaadein:'pMe',setting:'pMe'};const id=m[a.tab];if(!id)return{error:'tab?'};showPage(id);return{ok:true}}
     case 'log_habit':{const d=dayKey();HAB[d]=HAB[d]||{};const h=String(a.habit||'habit').toLowerCase().slice(0,20);HAB[d][h]=(HAB[d][h]||0)+(+a.amount||1);LS.set('hab',HAB);toast('✅ '+h+': '+HAB[d][h]);let st=0;for(let i=0;i<60;i++){const k=dayKey(new Date(Date.now()-i*864e5));if(HAB[k]&&HAB[k][h])st++;else break}return{ok:true,today_total:HAB[d][h],streak_days:st}}
     case 'add_expense':{const x={d:dayKey(),a:+a.amount||0,i:String(a.item||'').slice(0,40)};EXP.push(x);LS.set('exp',EXP);toast('💸 Rs '+x.a+' · '+x.i);const mon=EXP.filter(e=>e.d.slice(0,7)===x.d.slice(0,7)).reduce((p,c)=>p+c.a,0);return{ok:true,month_total:mon}}
@@ -1161,7 +1177,7 @@ let userStopped=false;const isDesk=()=>matchMedia('(min-width:980px)').matches;
 function hexSync(){const b=$('hexBtn');if(!b)return;const on=!!callOn;b.classList.toggle('start',!on);b.classList.toggle('stop',on);b.innerHTML=on?'<svg viewBox="0 0 24 24" width="22" height="22"><rect x="6" y="6" width="12" height="12" rx="3" fill="currentColor"/></svg>':'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 7.2a8 8 0 1 0 11.4 0"/></svg>';$('hexLbl').textContent=on?'BAND KARO':(b.dataset.t||'START')}
 $('hexBtn').onclick=e=>{e.stopPropagation();if(callOn){userStopped=true;endCall();$('hexBtn').dataset.t='START'}else{userStopped=false;try{ensureOut();outCtx.resume()}catch(_){}startCall()}setTimeout(hexSync,50)};
 function hudTick(t){
-  if(P&&!document.hidden){const sp=callOn&&aiSpeaking(),nm=P.ai;const st=!callOn?(userStopped?nm+' ruki hui hai':nm+' so rahi hai'):muted?'mic band':(!liveReady&&!classicOn)?'jod rahi hoon...':sp?nm+' bol rahi hai':classicBusy?nm+' soch rahi hai':nm+' sun rahi hai';
+  if(P&&!document.hidden){const sp=callOn&&aiSpeaking(),nm=P.ai;const st=!callOn?(document.body.classList.contains('wakeOn')?'bolo "'+nm+'" · jaag jaungi':(userStopped?nm+' ruki hui hai':nm+' so rahi hai')):muted?'mic band':(!liveReady&&!classicOn)?'jod rahi hoon...':sp?nm+' bol rahi hai':classicBusy?nm+' soch rahi hai':nm+' sun rahi hai';
     const el=$('holoSt');if(el.dataset.s!==st){el.dataset.s=st;el.innerHTML='<b></b>';el.append(st)}el.firstChild.style.background=callOn?'#5ef2c8':'#f3c97a';
     if(isDesk()&&(t|0)%30<17){$('lBond').textContent=Math.round(E.bond);$('lStreak').textContent=STATS.streak+'🔥';$('lTalks').textContent=STATS.talks;$('lMood').textContent=(EMO[emoState().emo]||{}).hi||emoState().emo}
     if((t|0)%60<17)hexSync()}
@@ -1503,7 +1519,8 @@ if(P)boot();else openSetup();
 <script src="fbconfig.js"></script>
 <script src="milan.js"></script>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
-<script type="module" src="avatar3d.js"></script>
+<script type="module" src="hologram.js"></script>
+<script src="wake.js" defer></script>
 <script src="hud.js" defer></script>
 <script>/* v8.2 sakura petals */(()=>{const bg=document.getElementById('bg');if(!bg||matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<14;i++){const p=document.createElement('i');p.className='pt';const sz=7+Math.random()*7;p.style.cssText=`left:${Math.random()*115}%;width:${sz}px;height:${sz*.8}px;animation-duration:${11+Math.random()*13}s;animation-delay:${-Math.random()*20}s`;bg.appendChild(p)}})();</script>
 </body>

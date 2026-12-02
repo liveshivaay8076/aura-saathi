@@ -1,5 +1,5 @@
 // Shizuka service worker v8.2: app shell offline cache + notification taps. Gemini API calls kabhi cache nahi hote.
-const C='aura-v8-7';
+const C='aura-v8-8';
 const SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','core3d.js','vstudio.js','milan.js','fbconfig.js'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)).catch(()=>{}))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!=='shizuka-assets-4').map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
