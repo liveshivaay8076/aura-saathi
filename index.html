@@ -338,6 +338,41 @@ nav button.on{color:var(--gold)}
 nav button b[data-n]:not([data-n=""])::after{content:attr(data-n);position:absolute;top:2px;right:calc(50% - 20px);min-width:16px;height:16px;border-radius:8px;background:var(--red);color:#fff;font-size:10px;line-height:16px;font-family:var(--mono);filter:none}
 nav button b{position:relative}
 @media (min-width:980px){.mlChat{height:calc(100vh - 220px)}}
+
+/* ================= v8.3 · NAYI CALL SCREEN (Midnight Sakura, saaf aur premium) ================= */
+#caption{display:none!important}
+.top{padding-bottom:2px}
+.who .n.sz{font-family:'Shippori Mincho B1',serif;font-weight:800;font-size:26px;letter-spacing:.06em;text-transform:none;white-space:nowrap;gap:10px;align-items:center}
+.who .n.sz::after{display:none}
+.who .n.sz .jp{border:0!important;padding:0!important;font-size:15px;letter-spacing:.05em;white-space:nowrap;opacity:.85;writing-mode:horizontal-tb}
+.who .s{text-transform:none;letter-spacing:.02em;font-family:var(--body);font-size:12.5px}
+#sysPill{width:40px;height:40px;padding:0;justify-content:center;border-radius:50%}
+#sysPill span{display:none}#sysPill i{width:9px;height:9px}
+#bSpk{width:40px;height:40px;border-radius:50%}
+.bondbar{margin:6px 22px 0;font-family:var(--body);letter-spacing:.08em;text-transform:none;font-size:11px}
+.bondbar .track{height:3px;border-radius:3px}
+.moon{opacity:.55}.moon::before{display:none}.moon::after{border:0}
+.holo{width:min(80vw,52dvh,400px);aspect-ratio:.72;border-radius:999px 999px 34px 34px/62% 62% 34px 34px;padding:1.5px;
+ background:linear-gradient(170deg,rgba(243,201,122,.95),rgba(255,122,168,.35) 30%,rgba(94,242,224,.18) 62%,rgba(143,123,255,.6));
+ box-shadow:0 0 0 6px rgba(4,5,13,.55),0 0 60px -6px rgba(255,122,168,.38),0 40px 110px -30px rgba(143,123,255,.75)}
+.holo::before,.holo::after{display:none!important}
+.holoIn{border-radius:inherit;background:radial-gradient(120% 75% at 50% 22%,#2a2160 0,#14123a 42%,#090a1f 72%,#05060f 100%)!important}
+.holoIn::before{inset:auto;left:-20%;right:-20%;bottom:-8%;height:45%;border:0;border-radius:50%;background:radial-gradient(closest-side,rgba(255,122,168,.32),rgba(143,123,255,.12) 60%,transparent);filter:blur(10px);z-index:0}
+.holoIn::after{display:none}
+#av3d{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;z-index:1}
+#avLoad{position:absolute;inset:0;display:grid;place-items:center;z-index:3;color:var(--dim);font-size:13px;transition:opacity .8s}
+#avLoad i{position:absolute;width:64px;height:64px;border-radius:50%;border:2px solid rgba(255,122,168,.15);border-top-color:var(--sak);animation:spin 1s linear infinite;top:calc(50% - 60px);left:calc(50% - 32px)}
+#avLoad b{color:var(--gold);font-weight:600}
+#avLoad.gone{opacity:0;pointer-events:none}
+#avLoad.img{background:url(icon-512.png) center 30%/cover;color:transparent}
+#emoChip{top:auto;bottom:96px;font-family:var(--body);font-size:11.5px;letter-spacing:.08em;padding:5px 12px;background:rgba(9,10,31,.55)!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-color:rgba(243,201,122,.35)!important;color:#fff!important}
+.holoSt{bottom:auto;top:auto;left:50%;right:auto;transform:translateX(-50%);bottom:52px;padding:6px 14px;border-radius:999px;background:rgba(9,10,31,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.08);font-family:var(--body);letter-spacing:.02em;font-size:12.5px;white-space:nowrap;text-shadow:none}
+#hexBtn{width:66px;height:66px;bottom:-33px;color:#fff;border:0;background:radial-gradient(circle at 35% 28%,#ffd6e6,#ff7aa8 45%,#8f5bd6 100%);box-shadow:0 0 0 6px var(--ink),0 0 0 7px rgba(243,201,122,.55),0 10px 30px rgba(255,122,168,.55)}
+#hexBtn.stop{background:radial-gradient(circle at 35% 28%,#3a3560,#17163a 65%,#0b0b1f);box-shadow:0 0 0 6px var(--ink),0 0 0 7px rgba(94,242,224,.55),0 0 24px rgba(94,242,224,.35)}
+#hexBtn svg{display:block}
+#hexLbl{bottom:-56px;font-family:var(--body);letter-spacing:.2em;font-size:10px}
+.lower{margin-top:66px}
+.no3d .holoIn{background:url(icon-512.png) center 28%/cover!important}
 </style>
 </head>
 <body>
@@ -373,7 +408,7 @@ nav button b{position:relative}
 <!-- ================= APP ================= -->
 <div id="app" class="hidden">
   <div class="top">
-    <div class="who"><div class="n sz" id="hName">SHIZUKA<span class="jp">静香</span></div><div class="s"><span class="dot" id="hDot"></span><span id="hStat">jaag rahi hoon</span></div></div>
+    <div class="who"><div class="n sz" id="hName">Shizuka<span class="jp">静香</span></div><div class="s"><span class="dot" id="hDot"></span><span id="hStat">jaag rahi hoon</span></div></div>
     <div class="tbtns"><button class="glass" id="sysPill" title="System"><i></i><span id="sysTxt">SYS OK</span></button><button class="iconb glass" id="bSpk" title="Speaker">🔊</button></div>
   </div>
   <div class="bondbar"><span>♥</span><div class="track"><div class="fill" id="bFill"></div></div><span id="bTxt">Ajnabi</span></div>
@@ -389,7 +424,7 @@ nav button b{position:relative}
           <div class="holoSt" id="holoSt"><b></b>Shizuka sun rahi hai</div>
           <div id="timerPill" class="glass hidden"></div>
         </div>
-        <button id="hexBtn" class="start" title="Start / Stop">⏻</button><div id="hexLbl">START</div></div>
+        <button id="hexBtn" class="start" title="Start / Stop"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 7.2a8 8 0 1 0 11.4 0"/></svg></button><div id="hexLbl">START</div></div>
       </div>
       <div class="lower">
         <div id="caption"><span class="u" id="capU"></span><span id="capA"></span></div>
@@ -499,7 +534,7 @@ nav button b{position:relative}
 <div id="doctor"><div class="dBox"><div class="dHead">◎ SYSTEM SCAN <span id="dVer"></span></div><div id="dList"></div><div id="dSum"></div><button id="dClose">THEEK HAI</button></div></div>
 <script>
 'use strict';
-const APP_VER='8.2';
+const APP_VER='8.3';
 const API='https://generativelanguage.googleapis.com/v1beta/';
 function dayKey(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 /* =============== STORAGE =============== */
@@ -515,7 +550,9 @@ let MYPIC=LS.get('mypic',''),PROFILE=LS.get('profile_txt',''),SKILLS=LS.get('ski
 // naya version: purane atke settings saaf (band models, tools-off, galat quota flag, purana look/theme)
 if(LS.get('ver','')!==APP_VER){['liveTools','liveIdx','models','quota','look','theme'].forEach(k=>{try{localStorage.removeItem('aura2_'+k)}catch(_){}});if(P&&P.mode==='classic'){P.mode='live';LS.set('profile',P)}LS.set('ver',APP_VER)}
 const $=id=>document.getElementById(id);
-const noCtl=t=>String(t||'').replace(/<ctrl\d+>/gi,''); // v7.4: <ctrl46> jaise kachre tokens hatao
+const noCtl=t=>String(t||'').replace(/<ctrl\d+>/gi,'').replace(/<\/?[a-z_]+(\s+[a-z_]+\s*=\s*("[^"]*"|'[^']*'|[^\s>\/]+))*\s*\/?>/gi,'').replace(/\s{2,}/g,' ');
+// v8.3: model kabhi tool ko text mein likh deta hai (<set_emotion emotion="sad"/>). Use chala do aur text se hata do.
+function runTextTools(t){const re=/<([a-z_]+)((?:\s+[a-z_]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>\/]+))*)\s*\/?>/gi;let m;while((m=re.exec(String(t||'')))){const nm=m[1],args={};m[2].replace(/([a-z_]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>\/]+))/gi,(_,k,x,y,z)=>{const v=x??y??z;args[k]=/^[+-]?\d+(\.\d+)?$/.test(v)?+v:v});if(['set_emotion','set_hurt'].includes(nm)&&typeof runTool==='function')try{runTool(nm,args)}catch(_){}}return noCtl(t).trim()} // v7.4: <ctrl46> jaise kachre tokens hatao
 function toast(t,ms=2600){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),ms)}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -904,7 +941,7 @@ async function classicReply(text){
   if(!contents.length||contents[contents.length-1].parts[0].text!==text)contents.push({role:'user',parts:[{text}]});
   const fr=typeof eyeFrame==='function'?eyeFrame():null;if(fr){const last=contents[contents.length-1];if(last.role==='user')last.parts.push({inlineData:{mimeType:'image/jpeg',data:fr}})}
   const j=await gen({systemInstruction:{parts:[{text:basePrompt()+'\nReply in Roman-script Hinglish, 1-3 short sentences, no emojis.'+(Date.now()-sosAt<6e5?' SAFETY: user may be in distress; be very gentle and encourage calling Tele-MANAS 14416 or someone they trust.':'')}]},contents,generationConfig:{temperature:.95}});
-  return (j.candidates?.[0]?.content?.parts?.map(p=>p.text).join('')||'...').trim();
+  return runTextTools(j.candidates?.[0]?.content?.parts?.map(p=>p.text).join('')||'...')||'...';
 }
 async function ttsFetch(t){let err;for(const m of TTS_MODELS){try{const r=await fetch(API+'models/'+m+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':KEY()},body:JSON.stringify({contents:[{parts:[{text:t}]}],generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:P.voice||'Leda'}}}}})});
   const j=await r.json().catch(()=>({}));const d=(j.candidates?.[0]?.content?.parts||[]).find(p=>p.inlineData)?.inlineData;if(d){if(TTS_MODELS[0]!==m)TTS_MODELS=[m,...TTS_MODELS.filter(x=>x!==m)];return d}err=new Error(j.error?.message||('no audio from '+m))}catch(e){err=e}}throw err||new Error('no tts model')}
@@ -1039,7 +1076,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&callOn&&!c
 
 /* =============== v7.2 HUD wiring (power button + status) =============== */
 let userStopped=false;const isDesk=()=>matchMedia('(min-width:980px)').matches;
-function hexSync(){const b=$('hexBtn');if(!b)return;const on=!!callOn;b.classList.toggle('start',!on);b.classList.toggle('stop',on);b.textContent=on?'■':'⏻';$('hexLbl').textContent=on?'BAND KARO':(b.dataset.t||'START')}
+function hexSync(){const b=$('hexBtn');if(!b)return;const on=!!callOn;b.classList.toggle('start',!on);b.classList.toggle('stop',on);b.innerHTML=on?'<svg viewBox="0 0 24 24" width="22" height="22"><rect x="6" y="6" width="12" height="12" rx="3" fill="currentColor"/></svg>':'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 7.2a8 8 0 1 0 11.4 0"/></svg>';$('hexLbl').textContent=on?'BAND KARO':(b.dataset.t||'START')}
 $('hexBtn').onclick=e=>{e.stopPropagation();if(callOn){userStopped=true;endCall();$('hexBtn').dataset.t='START'}else{userStopped=false;try{ensureOut();outCtx.resume()}catch(_){}startCall()}setTimeout(hexSync,50)};
 function hudTick(t){
   if(P&&!document.hidden){const sp=callOn&&aiSpeaking(),nm=P.ai;const st=!callOn?(userStopped?nm+' ruki hui hai':nm+' so rahi hai'):muted?'mic band':(!liveReady&&!classicOn)?'jod rahi hoon...':sp?nm+' bol rahi hai':classicBusy?nm+' soch rahi hai':nm+' sun rahi hai';
@@ -1135,7 +1172,7 @@ $('sGo').onclick=async()=>{
   if(changed&&HIST.length===0){}
   boot();
 };
-function setHName(){const el=$('hName');if(!el||!P)return;if(P.ai==='Shizuka'){el.className='n sz';el.innerHTML='SHIZUKA<span class="jp">静香</span>'}else{el.className='n';el.textContent=P.ai.toUpperCase()}}
+function setHName(){const el=$('hName');if(!el||!P)return;if(P.ai==='Shizuka'){el.className='n sz';el.innerHTML='Shizuka<span class="jp">静香</span>'}else{el.className='n';el.textContent=P.ai.toUpperCase()}}
 function boot(){
   $('setup').classList.add('hidden');$('app').classList.remove('hidden');
   setHName();$('bSpk').textContent=speakerOn?'🔊':'🔈';
@@ -1383,7 +1420,8 @@ if(P)boot();else openSetup();
 <script src="vstudio.js"></script>
 <script src="fbconfig.js"></script>
 <script src="milan.js"></script>
-<script src="core3d.js"></script>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+<script type="module" src="avatar3d.js"></script>
 <script>/* v8.2 sakura petals */(()=>{const bg=document.getElementById('bg');if(!bg||matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<14;i++){const p=document.createElement('i');p.className='pt';const sz=7+Math.random()*7;p.style.cssText=`left:${Math.random()*115}%;width:${sz}px;height:${sz*.8}px;animation-duration:${11+Math.random()*13}s;animation-delay:${-Math.random()*20}s`;bg.appendChild(p)}})();</script>
 </body>
 </html>
