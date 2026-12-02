@@ -1,5 +1,5 @@
 // AURA service worker v7.4: app shell offline cache + notification taps. Gemini API calls kabhi cache nahi hote.
-const C='aura-v7-6';
+const C='aura-v7-7';
 const SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','three.min.js','core3d.js'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)).catch(()=>{}))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

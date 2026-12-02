@@ -1,9 +1,9 @@
-// AURA v7.6 · Shizuka avatar: neeli roshni ki lines se bana chehra + kandhe, andar sunehri-orange dil ki roshni, sar se udte kan, peeche chamakte pahaad
+// AURA v7.7 · fast mode · Shizuka avatar: neeli roshni ki lines se bana chehra + kandhe, andar sunehri-orange dil ki roshni, sar se udte kan, peeche chamakte pahaad
 import * as THREE from './three.min.js';
 const holder=document.querySelector('.holoIn');const cvs=document.createElement('canvas');cvs.id='core3d';holder.insertBefore(cvs,holder.firstChild);
 let R;try{R=new THREE.WebGLRenderer({canvas:cvs,antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){window.CORE3D_FAIL=String(e);document.body.classList.add('no3d')}
 if(R){
-R.setPixelRatio(Math.min(2,devicePixelRatio||1));
+let PR=Math.min(1.5,devicePixelRatio||1);R.setPixelRatio(PR);let FR=0,FT=performance.now(),LOW=false;
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(36,1,.1,100);cam.position.set(0,0,7.2);
 const DEMO=/[?&]demo=1/.test(location.search);
 // ---------- emotion table: core (andar ki roshni) colour + motion ----------
@@ -61,14 +61,14 @@ const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:radTex([[0,'rgba(255,2
 // 5) ripple rings behind head (awaaz ki lehrein)
 const RINGS=[];for(let i=0;i<5;i++){const m=new THREE.Mesh(new THREE.RingGeometry(.98,1,96),new THREE.MeshBasicMaterial({color:'#4fb8ff',transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));m.position.set(0,.66,-.6);scene.add(m);RINGS.push({m,p:i/5})}
 // 6) HAIR / AURA particles: sar se upar udte neele kan
-const HN=2200,hg=new THREE.BufferGeometry(),hp=new Float32Array(HN*3),hc=new Float32Array(HN*3),hd=[];
+const HN=1500,hg=new THREE.BufferGeometry(),hp=new Float32Array(HN*3),hc=new Float32Array(HN*3),hd=[];
 function hairSeed(d){const th=rnd(-Math.PI*.95,Math.PI*.95),el=rnd(.15,1.4);d.x=HC[0]+Math.sin(th)*Math.cos(el)*HR[0]*1.02;d.y=HC[1]+Math.sin(el)*HR[1]*1.02;d.z=HC[2]+Math.cos(th)*Math.cos(el)*HR[2]*.9-.05;d.vx=Math.sin(th)*rnd(.02,.12);d.vy=rnd(.1,.42);d.vz=rnd(-.03,.03);d.life=0;d.max=rnd(1.5,4.5);d.gold=Math.random()<.06}
 for(let i=0;i<HN;i++){const d={};hairSeed(d);d.life=Math.random()*d.max;hd.push(d)}
 hg.setAttribute('position',new THREE.BufferAttribute(hp,3));hg.setAttribute('color',new THREE.BufferAttribute(hc,3));
 const hair=new THREE.Points(hg,new THREE.PointsMaterial({size:.055,map:dotT,vertexColors:true,transparent:true,opacity:1,blending:THREE.AdditiveBlending,depthWrite:false}));head.add(hair);
 // 7) MOUNTAINS: peeche neele chamakte pahaad (particle terrain) + sunehri chamak
 function noise(x,z){return Math.sin(x*1.3+z*.7)*.5+Math.sin(x*2.9-z*1.7)*.25+Math.sin(x*5.3+z*3.1)*.12+Math.sin(x*.6-z*.4)*.6}
-const GX=150,GZ=34,MN=GX*GZ,mg=new THREE.BufferGeometry(),mp=new Float32Array(MN*3),mc=new Float32Array(MN*3),mseed=[];
+const GX=110,GZ=26,MN=GX*GZ,mg=new THREE.BufferGeometry(),mp=new Float32Array(MN*3),mc=new Float32Array(MN*3),mseed=[];
 for(let j=0;j<GZ;j++)for(let i=0;i<GX;i++){const k=j*GX+i;const x=-6+i*(12/(GX-1)),z=-2.2-j*.16;mseed.push({x,z,g:Math.random()<.05,tw:Math.random()*6.28});mp[k*3]=x;mp[k*3+2]=z}
 mg.setAttribute('position',new THREE.BufferAttribute(mp,3));mg.setAttribute('color',new THREE.BufferAttribute(mc,3));
 const mtn=new THREE.Points(mg,new THREE.PointsMaterial({size:.05,map:dotT,vertexColors:true,transparent:true,opacity:1,blending:THREE.AdditiveBlending,depthWrite:false}));scene.add(mtn);
@@ -103,7 +103,9 @@ function curEmo(t){if(window.FORCE_EMO)return window.FORCE_EMO;if(DEMO)return CO
  try{if(typeof P==='undefined'||!P)return 'calm';if(typeof classicBusy!=='undefined'&&classicBusy)return 'think';
   const s=emoState();let e=s.emo;if(e==='sadness'&&s.v>.62)e='cry';if(typeof laughUntil!=='undefined'&&performance.now()<laughUntil)e='excitement';
   if(!callOn&&e==='calm'){const h=new Date().getHours();if(h>=0&&h<5)e='sleepy'}return e}catch(_){return 'calm'}}
-function loop(t){requestAnimationFrame(loop);if(document.hidden)return;size();const dt=Math.max(0,Math.min(.05,(t-last)/1000));last=t;
+function loop(t){requestAnimationFrame(loop);if(document.hidden)return;
+ if(!LOW&&FR===180){const fps=120/((t-FT)/1000);if(fps<40){LOW=true;PR=1;R.setPixelRatio(1);cvs._w=0;mtn.visible=false;aura.visible=false}window.CORE_FPS=Math.round(fps)}if(FR===60)FT=t;
+ size();const dt=Math.max(0,Math.min(.05,(t-last)/1000));last=t;
  const e=curEmo(t),k=EM[e]||EM.calm;if(e!==cur){cur=e;burstAt=t;if(e==='surprise'||e==='anger')shake=1}
  let va=0,vu=0;try{va=lvA;vu=lvU}catch(_){};const talk=DEMO?Math.max(0,Math.sin(t/95))*Math.max(0,Math.sin(t/700))*.9:Math.min(1,va*3.2);
  const ts=t/1000;CC.lerp(tmp.set(k.c),.08);CC2.lerp(tmp.set(k.c2),.08);const col='#'+CC.getHexString();
@@ -118,7 +120,7 @@ function loop(t){requestAnimationFrame(loop);if(document.hidden)return;size();co
  head.rotation.x+=(tiltX-head.rotation.x)*.05;head.rotation.z+=(tiltZ-head.rotation.z)*.05;
  const bright=(e==='sleepy'?.6:e==='sadness'||e==='cry'?.8:1);const coreI=1.15+vo*.7+.08*Math.sin(ts*2.2);
  // contour lines: halki saans + bolte waqt lehar; chehre ke beech orange roshni
- for(const L of LINES){const {base,pos,col:cc,n,kind}=L;
+ FR++;for(let li=FR&1;li<LINES.length;li+=2){const L=LINES[li];const {base,pos,col:cc,n,kind}=L;
   for(let j=0;j<n;j++){const x=base[j*3],y=base[j*3+1],z=base[j*3+2];
    let dx=0,dy=0;if(kind==='head'||kind==='bust'||kind==='neck'){const w=Math.sin(ts*2*k.spd+y*9+L.ph*.2)*(.004+amp*.01)+Math.sin(ts*14+y*30)*vo*.012;dx=x*w*2;dy=w*.6}
    pos[j*3]=x+dx;pos[j*3+1]=y+dy;pos[j*3+2]=z;
@@ -136,20 +138,20 @@ function loop(t){requestAnimationFrame(loop);if(document.hidden)return;size();co
  // ripples
  for(const Rg of RINGS){Rg.p+=dt*(.12+vo*.35);if(Rg.p>1)Rg.p-=1;const s=.75+Rg.p*1.9;Rg.m.scale.set(s,s,1);Rg.m.material.opacity=(1-Rg.p)*(.1+vo*.35)*bright}
  // hair particles
- const wind=k.spd;for(let i=0;i<HN;i++){const d=hd[i];d.life+=dt*wind;if(d.life>d.max)hairSeed(d);const u=d.life/d.max;
+ const wind=k.spd;const HU=LOW?(HN>>1):HN;for(let i=0;i<HU;i++){const d=hd[i];d.life+=dt*wind;if(d.life>d.max)hairSeed(d);const u=d.life/d.max;
   hp[i*3]=d.x+d.vx*d.life*1.6+Math.sin(ts*1.3+i)*.03*u;hp[i*3+1]=d.y+d.vy*d.life*(1+vo*.6);hp[i*3+2]=d.z+d.vz*d.life;
   const f=(1-u)*(.7+.5*Math.sin(ts*4+i))*bright*1.6;const c=d.gold?GOLD:(i%3?BLUE:CYAN);hc[i*3]=c.r*f;hc[i*3+1]=c.g*f;hc[i*3+2]=c.b*f}
- hg.attributes.position.needsUpdate=true;hg.attributes.color.needsUpdate=true;
+ if(LOW&&FR===121){for(let i=HU;i<HN;i++){hc[i*3]=hc[i*3+1]=hc[i*3+2]=0}}hg.attributes.position.needsUpdate=true;hg.attributes.color.needsUpdate=true;
  // mountains (dheere behte hue)
- const flow=ts*.05;for(let q=0;q<MN;q++){const s=mseed[q];const h=noise(s.x*.55+flow,s.z*.9)*.55+.15;const y=-1.05+h*(1.1+(-2.2-s.z)*.3);mp[q*3+1]=y;
+ const flow=ts*.05;if(FR%3===0){for(let q=0;q<MN;q++){const s=mseed[q];const h=noise(s.x*.55+flow,s.z*.9)*.55+.15;const y=-1.05+h*(1.1+(-2.2-s.z)*.3);mp[q*3+1]=y;
   const depth=1-((-2.2-s.z)/5.5);const tw=.55+.45*Math.sin(ts*2+s.tw);const top=Math.max(0,h)*.9;
   if(s.g){const f=tw*depth*1.8;mc[q*3]=GOLD.r*f;mc[q*3+1]=GOLD.g*f;mc[q*3+2]=GOLD.b*f}else{const f=(.45+top*1.4)*depth*tw*bright*1.6;mc[q*3]=BLUE.r*f*.8;mc[q*3+1]=BLUE.g*f;mc[q*3+2]=BLUE.b*f*1.1}}
- mg.attributes.position.needsUpdate=true;mg.attributes.color.needsUpdate=true;
+ mg.attributes.position.needsUpdate=true;mg.attributes.color.needsUpdate=true}
  for(let i=0;i<N;i++){const d=pd[i];d.y+=dt*d.s*.25*wind;if(d.y>2.8)d.y=-2.4;pp[i*3]=d.x+Math.sin(ts*.5+i)*.05;pp[i*3+1]=d.y;pp[i*3+2]=d.z}pg.attributes.position.needsUpdate=true;
  // fx
  (RATE[e]||[]).forEach(([kind,r])=>{if(Math.random()<r*dt)spawn(kind,kind==='tear'?'#9fe0ff':kind==='heart'?'#ff6fae':kind==='spark'&&e==='anger'?'#ff5a3a':col)});
  for(let i=fxs.length-1;i>=0;i--){const p=fxs[i];p.life+=dt;p.v.y+=p.g*dt;p.s.position.addScaledVector(p.v,dt);const a=1-p.life/p.max;p.s.material.opacity=Math.max(0,a);if(p.kind==='heart')p.s.position.x+=Math.sin(p.life*4)*.004;if(p.life>=p.max){fxGroup.remove(p.s);p.s.material.dispose();fxs.splice(i,1)}}
  R.render(scene,cam);
  const L=document.getElementById('emoChip');if(L){const nm={calm:'shaant',joy:'khush',excitement:'masti',affection:'pyaar',shy:'sharma rahi',surprise:'hairaan',think:'soch rahi',worry:'fikr',fear:'darr',sadness:'udaas',cry:'ro rahi',anger:'gussa',sleepy:'neend'}[e]||e;const tx=(e==='cry'?'😢 ':e==='anger'?'😤 ':e==='affection'?'💗 ':e==='joy'?'😊 ':e==='excitement'?'🤩 ':e==='shy'?'☺️ ':e==='sleepy'?'😴 ':e==='surprise'?'😮 ':e==='fear'?'😨 ':e==='sadness'?'😔 ':e==='worry'?'😟 ':e==='think'?'🤔 ':'✨ ')+nm.toUpperCase();if(L.textContent!==tx){L.textContent=tx;L.style.color=col;L.style.borderColor=col}}
- window.CORE_EMO_NOW=e}
+ window.CORE_EMO_NOW=e;window.CORE_LOW=LOW}
 requestAnimationFrame(loop);window.CORE3D_OK=true;document.body.classList.add('has3d')}
