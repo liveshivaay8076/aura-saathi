@@ -8,7 +8,7 @@ const cvs=document.createElement('canvas');cvs.id='av3d';holder.insertBefore(cvs
 const name=document.createElement('div');name.id='holoName';name.textContent='SHIZUKA';holder.appendChild(name);
 let R;try{R=new THREE.WebGLRenderer({canvas:cvs,antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){window.CORE3D_FAIL='webgl';document.body.classList.add('no3d')}
 if(R){
-R.setClearColor(0,1);R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1;
+R.setClearColor(0,0);R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1;
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,.1,50);cam.position.set(0,0,9.5);
 const root=new THREE.Group();scene.add(root);
 // ---- kano ka jaal (plexus sphere)

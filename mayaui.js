@@ -26,6 +26,12 @@ function build(){
   // 3) left panel: activity graph + memory bars
   const L=$('hudL');
   if(L){
+    const card=el('div',{id:'mxCard'},'<div class="ct"><div class="av">S</div><div><b id="mxCS">SHIZUKA ONLINE</b><small id="mxCS2">Tumhari AI saathi</small></div></div><div class="mh">MODE</div><div id="mxTabs"><button data-m="voice" class="on">VOICE</button><button data-m="chat">CHAT</button><button data-m="vision">VISION</button></div>');
+    L.insertBefore(card,L.firstChild);
+    card.addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b)return;const m=b.dataset.m;
+      if(m==='voice'){if(!g(()=>callOn,false)){const h=$('hexBtn');h&&h.click()}}
+      else if(m==='chat'){const i=$('inp');i&&i.focus()}
+      else if(m==='vision'){const e2=$('eyeBtn');e2&&e2.click()}});
     const stat=[...L.querySelectorAll('.lh')].find(x=>x.textContent.trim()==='STATUS');
     const blk=el('div',{id:'mxLeft'},
       '<div class="lh">MEMORY CORE</div>'+
@@ -93,6 +99,9 @@ function tick(){
   if(on&&!t0)t0=Date.now();if(!on)t0=0;const s=on?Math.floor((Date.now()-t0)/1000):0;
   T('mxSess',pad(Math.floor(s/60))+':'+pad(s%60));T('mxLink',on?(ready?'LIVE':'JUD RAHI'):'STANDBY');
   T('mxMode',camOn()?'VISION':'VOICE');
+  const md=camOn()?'vision':(on?'voice':(document.activeElement&&document.activeElement.id==='inp'?'chat':'voice'));
+  document.querySelectorAll('#mxTabs button').forEach(b=>b.classList.toggle('on',b.dataset.m===md));
+  T('mxCS',on?(ready?'SHIZUKA LIVE':'JUD RAHI HAI'):'SHIZUKA ONLINE');T('mxCS2',speaking?'bol rahi hai...':on?'sun rahi hai...':'Tumhari AI saathi');
   const bond=Math.round(g(()=>E.bond,0)||0),mem=(g(()=>MEM,[])||[]).length;
   const b=$('mxBond');if(b)b.style.width=Math.max(2,Math.min(100,bond))+'%';T('mxBondT',bond+'%');
   const m=$('mxMem');if(m)m.style.width=Math.max(2,Math.min(100,mem))+'%';T('mxMemT',String(mem));
@@ -100,4 +109,13 @@ function tick(){
 }
 function start(){build();setInterval(tick,80);tick()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+
+// ---- v9.0: har screen ke hisaab se auto-fit (computer/laptop/ultrawide)
+(function(){
+  const BW=1440,BH=860;
+  function fit(){const w=innerWidth,h=innerHeight;let z=1;
+    if(w>=980){z=Math.min(w/BW,h/BH);z=Math.max(.72,Math.min(2.4,z));}
+    document.documentElement.style.setProperty('--fz',z.toFixed(3));}
+  addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,300));fit();
 })();

@@ -469,7 +469,7 @@ nav button.on::after{background:var(--red)!important;box-shadow:0 0 10px var(--r
 /* ===== v8.9 · reference video jaisa HUD ===== */
 #mxCenter{display:none}
 .mxMap{position:absolute;left:50%;top:44%;width:min(1100px,150vw);aspect-ratio:1440/562;transform:translate(-50%,-50%);background:url(worldmap.png) center/contain no-repeat;opacity:.5;pointer-events:none;z-index:0;-webkit-mask-image:radial-gradient(70% 80% at 50% 50%,#000 45%,transparent 95%);mask-image:radial-gradient(70% 80% at 50% 50%,#000 45%,transparent 95%)}
-.stage{position:relative}.stage>.holo{z-index:1}
+.stage{position:relative}.stage>.holo{z-index:auto!important}
 #mxPills{display:none;gap:6px;align-items:center}
 .mxP{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 11px;border-radius:20px;border:1px solid var(--line);background:rgba(30,4,10,.7);font-family:var(--hud2);font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--dim)}
 .mxP i{width:7px;height:7px;border-radius:50%;background:rgba(255,200,210,.35)}
@@ -520,6 +520,48 @@ nav button.on::after{background:var(--red)!important;box-shadow:0 0 10px var(--r
 }
 @media (min-width:980px) and (max-width:1279px){#app{grid-template-columns:250px minmax(0,1fr) 290px!important}#mxPills,#mxMini{display:none!important}.holo{width:min(30vw,46vh,380px)!important}}
 @media (max-width:979px){.mxMap{top:30%;width:180vw;opacity:.18}}
+
+/* ===== v9.0 · MAYA video jaisa exact look + har screen par auto-fit ===== */
+/* kaala background, laal glow kam (video jaisa) */
+#bg{background:radial-gradient(55% 45% at 50% 45%,rgba(255,30,60,.08),transparent 70%),linear-gradient(180deg,#030102,#060203 60%,#080204)!important}
+#bg::after{opacity:.28!important}
+#bg::before{opacity:.5}
+#bg .pt{display:none!important}
+/* bada kaala gola hatao: sirf patli laal circle, orb seedha map par */
+.moon{display:none!important}
+.holoIn{background:transparent!important;box-shadow:0 0 0 1.5px rgba(255,45,85,.85),0 0 22px rgba(255,45,85,.35),inset 0 0 30px rgba(255,45,85,.12)!important}
+.hring.r2{opacity:.35}
+.hring.r3{border-bottom-color:rgba(255,45,85,.5)!important}
+#holoName{color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 0 8px rgba(255,45,85,.9),0 0 20px rgba(255,45,85,.6)!important}
+.mxMap{opacity:.55!important;filter:grayscale(1) brightness(.75) sepia(1) hue-rotate(-30deg) saturate(2.5)}
+#av3d{-webkit-mask-image:radial-gradient(closest-side,#000 58%,transparent 72%)!important;mask-image:radial-gradient(closest-side,#000 58%,transparent 72%)!important;clip-path:none!important}
+/* gauges: video jaise mote solid laal rings */
+.g .bg{stroke:rgba(255,45,85,.14)!important;stroke-dasharray:none!important}
+.g circle{stroke-width:3.6!important}
+.g .fg{stroke:var(--red)!important;filter:drop-shadow(0 0 4px var(--red))!important}
+/* left top status card */
+#mxCard{display:none}
+@media (min-width:980px){
+ #app{zoom:var(--fz,1);width:calc((100vw - 20px)/var(--fz,1));height:calc((100dvh - 20px)/var(--fz,1))!important}
+ #mxCard{display:block;border:1px solid rgba(255,45,85,.5);background:linear-gradient(165deg,rgba(45,5,14,.75),rgba(10,2,4,.9));padding:12px;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px))}
+ #mxCard .ct{display:flex;align-items:center;gap:10px}
+ #mxCard .av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--red);box-shadow:0 0 12px rgba(255,45,85,.6),inset 0 0 10px rgba(255,45,85,.4);font-family:var(--hud);font-weight:800;color:#fff}
+ #mxCard .ct b{display:block;font-family:var(--hud);font-size:11px;letter-spacing:.2em;color:#fff}
+ #mxCard .ct small{font-family:var(--hud2);font-size:11.5px;color:var(--dim);letter-spacing:.08em}
+ #mxCard .mh{margin:10px 0 6px;font-family:var(--hud);font-size:9px;letter-spacing:.3em;color:var(--red)}
+ #mxTabs{display:flex;gap:6px}
+ #mxTabs button{flex:1;height:26px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--dim);font-family:var(--hud2);font-weight:700;font-size:11px;letter-spacing:.16em;cursor:pointer;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+ #mxTabs button.on{background:linear-gradient(90deg,#8a0022,var(--red));color:#fff;border-color:var(--red);box-shadow:0 0 12px rgba(255,45,85,.6)}
+ #hudL,#pChat,nav{background:linear-gradient(165deg,rgba(30,4,10,.7),rgba(6,1,3,.88))!important}
+ .holo{width:min(36vh,30vw,520px)!important}
+ .mxMap{width:min(1200px,100%)!important;top:46%!important}
+ .acts{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;justify-content:safe center;max-width:100%}
+ #mxMini{right:1%!important;top:0!important}
+ #hudL .sx{display:grid!important;grid-template-columns:1fr 1fr;column-gap:10px}
+ #hudL .sx div{font-size:10.5px!important}
+ #hudL{gap:8px!important;padding:12px!important}
+ .gGrid .g{height:76px!important}
+}
 </style>
 </head>
 <body>
@@ -685,7 +727,7 @@ nav button.on::after{background:var(--red)!important;box-shadow:0 0 10px var(--r
 <div id="doctor"><div class="dBox"><div class="dHead">◎ SYSTEM SCAN <span id="dVer"></span></div><div id="dList"></div><div id="dSum"></div><button id="dClose">THEEK HAI</button></div></div>
 <script>
 'use strict';
-const APP_VER='8.9';
+const APP_VER='9.0';
 const API='https://generativelanguage.googleapis.com/v1beta/';
 function dayKey(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 /* =============== STORAGE =============== */
