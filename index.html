@@ -562,6 +562,8 @@ nav button.on::after{background:var(--red)!important;box-shadow:0 0 10px var(--r
  #hudL{gap:8px!important;padding:12px!important}
  .gGrid .g{height:76px!important}
 }
+
+@media (min-width:980px){.toast,#toast{top:110px!important}}
 </style>
 </head>
 <body>
@@ -727,7 +729,7 @@ nav button.on::after{background:var(--red)!important;box-shadow:0 0 10px var(--r
 <div id="doctor"><div class="dBox"><div class="dHead">◎ SYSTEM SCAN <span id="dVer"></span></div><div id="dList"></div><div id="dSum"></div><button id="dClose">THEEK HAI</button></div></div>
 <script>
 'use strict';
-const APP_VER='9.0';
+const APP_VER='9.1';
 const API='https://generativelanguage.googleapis.com/v1beta/';
 function dayKey(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 /* =============== STORAGE =============== */
@@ -1077,7 +1079,10 @@ async function startCall(){
   try{ensureOut()}catch(e){}
   if(outCtx&&outCtx.state!=='running'){try{await Promise.race([outCtx.resume(),new Promise(r=>setTimeout(r,400))])}catch(e){}}
   if(outCtx&&outCtx.state!=='running'){callOn=false;showWake('Tap karo','aur '+P.ai+' jaag jayegi');return}
-  try{await startMic()}catch(e){callOn=false;let denied=false;try{denied=(await navigator.permissions.query({name:'microphone'})).state==='denied'}catch(_){}
+  try{await startMic()}catch(e){callOn=false;const en=(e&&e.name)||'';
+    if(en==='NotFoundError'||en==='OverconstrainedError'){showWake('Mic nahi mila','','Is computer mein mic nahi mila. Headphone/earphone (mic wala) ya webcam lagao, phir yahan tap karo. Tab tak Chat mein likh ke baat karo.');return}
+    if(en==='NotReadableError'||en==='AbortError'){showWake('Mic busy','','Mic koi aur app use kar raha hai (Zoom, Meet, WhatsApp). Use band karo, phir yahan tap karo.');return}
+    let denied=false;try{denied=(await navigator.permissions.query({name:'microphone'})).state==='denied'}catch(_){}
     if(denied)showWake('Mic band hai','Chrome ne mic block kiya hua hai','Upar address bar mein 🔒/⚙ icon → Permissions → Microphone → Allow, phir yahan tap karo. Tab tak Chat tab mein likh ke baat ho sakti hai.');
     else showWake('Mic Allow karo','Tap karo, phir Chrome mein "Allow" dabao');return}
   hideWake();
