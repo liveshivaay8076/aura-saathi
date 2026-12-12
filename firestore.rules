@@ -66,5 +66,20 @@ service cloud.firestore {
         && request.resource.data.reason is string && request.resource.data.reason.size() <= 500;
       allow read, update, delete: if false;
     }
+    // Raksha SOS live tracking (v9.6): id ek lamba secret hota hai. Link wala sirf wahi ek doc padh sakta hai, list koi nahi kar sakta.
+    function okSos(d) {
+      return d.keys().hasOnly(['uid', 'name', 'lat', 'lng', 'acc', 'active', 'at', 'started'])
+        && d.uid == me() && d.name is string && d.name.size() <= 30
+        && d.lat is number && d.lat >= -90 && d.lat <= 90
+        && d.lng is number && d.lng >= -180 && d.lng <= 180
+        && d.acc is number && d.active is bool && d.at == request.time;
+    }
+    match /sos/{id} {
+      allow get: if true;
+      allow list: if false;
+      allow create: if signedIn() && id.size() >= 16 && okSos(request.resource.data) && request.resource.data.started == request.time;
+      allow update: if signedIn() && resource.data.uid == me() && okSos(request.resource.data) && request.resource.data.started == resource.data.started;
+      allow delete: if signedIn() && resource.data.uid == me();
+    }
   }
 }

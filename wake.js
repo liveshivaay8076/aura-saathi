@@ -1,4 +1,4 @@
-// Shizuka v8.8 · Awaaz se ON/OFF + ek baar mein saari permission
+// Shizuka v9.6 · Awaaz se ON/OFF + 'bachao' bolne pe SOS + ek baar mein saari permission
 (function(){
 const $=id=>document.getElementById(id);
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -15,7 +15,7 @@ function startWake(){
   if(Date.now()-lastStart<1500){setTimeout(startWake,1600);return}
   lastStart=Date.now();
   try{rec=new SR();rec.lang='hi-IN';rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=3;
-    rec.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++){for(let k=0;k<e.results[i].length;k++){const tx=e.results[i][k].transcript||'';if(WAKE.test(tx)){wake();return}}}};
+    rec.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++){for(let k=0;k<e.results[i].length;k++){const tx=e.results[i][k].transcript||'';if(window.RAKSHA_HELP&&window.RAKSHA_HELP.test(tx)&&typeof window.rakshaOpen==='function'){if(!(window.RAKSHA&&window.RAKSHA.on))window.rakshaOpen('voice');return}if(WAKE.test(tx)){wake();return}}}};
     rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){want=false;document.body.classList.remove('wakeOn')}};
     rec.onend=()=>{busy=false;rec=null;if(want&&!callIsOn())setTimeout(startWake,400)};
     rec.start();busy=true;document.body.classList.add('wakeOn')}catch(e){busy=false}}
